@@ -39,6 +39,7 @@ lib/
 │   ├── constants/
 │   ├── services/
 │   ├── utils/
+│   │   └── routes/
 │   └── models/
 │
 ├── features/
@@ -57,8 +58,6 @@ lib/
 │   ├── checkout/
 │   └── profile/
 │
-├── routes/
-├── app.dart
 └── main.dart
 ```
 
