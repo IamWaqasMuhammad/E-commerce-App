@@ -1,16 +1,131 @@
-# e_commerce_app
+# 🛍️ E Commerce App
 
-A new Flutter project.
+A modern **E-Commerce Mobile Application** developed using Flutter and Dart. The app provides users with a simple and convenient shopping experience, allowing them to explore products, manage their wishlist and shopping cart, and place orders.
 
-## Getting Started
+This project is being developed as a university semester project by a team of three members.
 
-This project is a starting point for a Flutter application.
+## ✨ Features
 
-A few resources to get you started if this is your first Flutter project:
+- **User Authentication:** User registration and login.
+- **Home Screen:** Explore featured products and categories.
+- **Product Categories:** Browse products by category.
+- **Product Details:** View product images, descriptions, sizes, colours, and prices.
+- **Search Products:** Find products easily.
+- **Wishlist:** Save and manage favourite products.
+- **Shopping Cart:** Add, remove, and update product quantities.
+- **Checkout:** Enter delivery details and review orders.
+- **Payment Options:** Cash on Delivery (initially).
+- **Order Management:** Place orders and view order status.
+- **User Profile:** Manage user account information.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## 🛠️ Tech Stack
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+| Technology | Purpose |
+|---|---|
+| Flutter | Cross-platform app development |
+| Dart | Programming language |
+| GetX | State management, navigation, and dependency injection |
+| Supabase | Backend services and authentication |
+| REST APIs | API communication |
+| Git & GitHub | Version control and collaboration |
+
+## 🏗️ Project Architecture
+
+The project follows a **Feature-First Architecture** to keep the code organized, modular, and maintainable.
+
+```text
+lib/
+├── core/
+│   ├── constants/
+│   ├── services/
+│   ├── utils/
+│   └── models/
+│
+├── features/
+│   ├── authentication/
+│   │   ├── binding/
+│   │   ├── controller/
+│   │   ├── view/
+│   │   └── widgets/
+│   │
+│   ├── home/
+│   ├── categories/
+│   ├── product_details/
+│   ├── search/
+│   ├── wishlist/
+│   ├── cart/
+│   ├── checkout/
+│   └── profile/
+│
+├── routes/
+├── app.dart
+└── main.dart
+```
+
+Each feature has its own bindings, controllers, views, and reusable widgets.
+
+## 📱 Planned Screens
+
+1. Splash Screen
+2. Authentication
+3. Home Screen
+4. Categories & Products
+5. Product Details
+6. Search
+7. Wishlist
+8. Shopping Cart
+9. Checkout & Payment
+10. Profile & Orders
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Flutter SDK
+- Dart SDK
+- Android Studio or VS Code
+- Supabase project configuration
+
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/IamWaqasMuhammad/E-commerce-App
+```
+
+2. Navigate to the project directory:
+
+```bash
+cd E-commerce-App
+```
+
+3. Install dependencies:
+
+```bash
+flutter pub get
+```
+
+4. Configure Firebase for your Flutter application.
+
+5. Run the application:
+
+```bash
+flutter run
+```
+
+## 👨‍💻 Development Team
+
+| Name | Role |
+|---|---|
+| Waqas Muhammad | Project Lead |
+| Muhammad Ibrahim | Team Member |
+| Zeenat Ullah | Team Member |
+
+## 🎯 Project Objective
+
+The main objective of this project is to develop a user-friendly fashion shopping application that demonstrates practical Flutter development, state management, Firebase integration, REST API communication, and collaborative software development.
+
+---
+
+**Developed with 💙 using Flutter & Dart.**
