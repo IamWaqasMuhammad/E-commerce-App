@@ -5,17 +5,17 @@ import 'package:e_commerce_app/core/constants/catalog_constants.dart';
 import 'package:e_commerce_app/core/models/product_model.dart';
 import 'package:e_commerce_app/core/repositories/product_repository.dart';
 import 'package:e_commerce_app/core/services/api_service.dart';
-import 'package:e_commerce_app/core/services/atelier_store_service.dart';
-import 'package:e_commerce_app/core/utils/helpers/atelier_feedback.dart';
+import 'package:e_commerce_app/core/services/app_store_service.dart';
+import 'package:e_commerce_app/core/utils/helpers/feedback_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 /// Manages debounced product search & filtering via `GET /products?gender=...&type=...&search=...`.
-class AtelierSearchController extends GetxController {
-  AtelierSearchController(this._productRepository);
+class ProductSearchController extends GetxController {
+  ProductSearchController(this._productRepository);
 
   final ProductRepository _productRepository;
-  final AtelierStoreService _store = AtelierStoreService.to;
+  final AppStoreService _store = AppStoreService.to;
 
   final TextEditingController searchTextController = TextEditingController();
   final FocusNode searchFocusNode = FocusNode();
@@ -180,7 +180,7 @@ class AtelierSearchController extends GetxController {
   void toggleWishlist(ProductModel product) {
     final added = _store.toggleWishlist(product);
     if (added) {
-      AtelierFeedback.showSuccess(
+      FeedbackHelper.showSuccess(
         'Saved to Wishlist',
         '${product.title} added to your wishlist.',
       );
@@ -189,7 +189,7 @@ class AtelierSearchController extends GetxController {
 
   void addToBag(ProductModel product) {
     _store.addToCart(product);
-    AtelierFeedback.showSuccess(
+    FeedbackHelper.showSuccess(
       'Added to Bag',
       '${product.title} (${_store.formatPrice(product.price)}) added.',
     );

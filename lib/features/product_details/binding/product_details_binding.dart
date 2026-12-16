@@ -1,6 +1,6 @@
 import 'package:e_commerce_app/core/repositories/product_repository.dart';
 import 'package:e_commerce_app/core/services/api_service.dart';
-import 'package:e_commerce_app/core/services/atelier_store_service.dart';
+import 'package:e_commerce_app/core/services/app_store_service.dart';
 import 'package:e_commerce_app/features/product_details/controller/product_details_controller.dart';
 import 'package:e_commerce_app/features/product_details/repository/product_details_repository.dart';
 import 'package:get/get.dart';
@@ -9,11 +9,8 @@ import 'package:get/get.dart';
 class ProductDetailsBinding extends Bindings {
   @override
   void dependencies() {
-    if (!Get.isRegistered<AtelierStoreService>()) {
-      Get.lazyPut<AtelierStoreService>(
-        () => AtelierStoreService(),
-        fenix: true,
-      );
+    if (!Get.isRegistered<AppStoreService>()) {
+      Get.lazyPut<AppStoreService>(() => AppStoreService(), fenix: true);
     }
     if (!Get.isRegistered<ApiService>()) {
       Get.lazyPut<ApiService>(() => ApiService(), fenix: true);
@@ -30,7 +27,7 @@ class ProductDetailsBinding extends Bindings {
     Get.lazyPut<ProductDetailsController>(
       () => ProductDetailsController(
         Get.find<ProductDetailsRepository>(),
-        Get.find<AtelierStoreService>(),
+        Get.find<AppStoreService>(),
       ),
     );
   }

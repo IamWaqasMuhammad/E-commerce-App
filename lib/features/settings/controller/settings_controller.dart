@@ -1,7 +1,7 @@
 import 'package:e_commerce_app/app/routes/app_routes.dart';
 import 'package:e_commerce_app/core/constants/catalog_constants.dart';
-import 'package:e_commerce_app/core/services/atelier_store_service.dart';
-import 'package:e_commerce_app/core/utils/helpers/atelier_feedback.dart';
+import 'package:e_commerce_app/core/services/app_store_service.dart';
+import 'package:e_commerce_app/core/utils/helpers/feedback_helper.dart';
 import 'package:e_commerce_app/features/settings/repository/settings_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -11,7 +11,7 @@ class SettingsController extends GetxController {
   SettingsController(this._repository, this._store);
 
   final SettingsRepository _repository;
-  final AtelierStoreService _store;
+  final AppStoreService _store;
 
   static const List<String> currencies = <String>[
     'USD (\$)',
@@ -82,18 +82,18 @@ class SettingsController extends GetxController {
   }
 
   void openCurrencyPicker() {
-    AtelierFeedback.showOptionPickerDialog(
+    FeedbackHelper.showOptionPickerDialog(
       eyebrow: 'regional_currency'.tr,
       title: 'display_currency'.tr,
       icon: Icons.payments_outlined,
       options: currencies,
       currentValue: selectedCurrency.value,
-      onSelected: (value) => _store.selectedCurrency.value = value,
+      onSelected: _store.setCurrency,
     );
   }
 
   void openLanguagePicker() {
-    AtelierFeedback.showOptionPickerDialog(
+    FeedbackHelper.showOptionPickerDialog(
       eyebrow: 'regional_currency'.tr,
       title: 'language'.tr,
       icon: Icons.language_rounded,
@@ -108,7 +108,7 @@ class SettingsController extends GetxController {
   }
 
   void clearCache() {
-    AtelierFeedback.showInfo(
+    FeedbackHelper.showInfo(
       'Cache Cleared',
       'Temporary image and search cache has been cleared.',
     );
@@ -116,9 +116,9 @@ class SettingsController extends GetxController {
 
   void resetToDefaults() {
     _repository.resetDefaults();
-    AtelierFeedback.showSuccess(
+    FeedbackHelper.showSuccess(
       'Preferences Reset',
-      'All Aurelia Studio settings restored to default values.',
+      'All Zayra settings restored to default values.',
     );
   }
 }

@@ -1,20 +1,20 @@
 import 'package:e_commerce_app/core/models/cart_item_model.dart';
 import 'package:e_commerce_app/core/models/order_model.dart';
-import 'package:e_commerce_app/core/services/atelier_store_service.dart';
+import 'package:e_commerce_app/core/services/app_store_service.dart';
 
 /// Encapsulates shopping bag operations, promo validation, and order placement.
 class CartRepository {
   CartRepository(this._store);
 
-  final AtelierStoreService _store;
+  final AppStoreService _store;
 
   static const double freeShippingThreshold = 350.0;
   static const double standardShippingFee = 25.0;
 
   static const Map<String, double> promoRates = <String, double>{
-    'AURELIA10': 0.10,
-    'WINTER15': 0.15,
-    'ATELIER20': 0.20,
+    'ZAYRA10': 0.10,
+    'WELCOME15': 0.15,
+    'STYLE20': 0.20,
   };
 
   Future<List<CartItemModel>> fetchCartItems() async {

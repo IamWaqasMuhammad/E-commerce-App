@@ -37,7 +37,7 @@ class LoginView extends GetView<LoginController> {
                 ),
                 const SizedBox(height: 22),
                 Text(
-                  'CLIENT PORTAL',
+                  'ACCOUNT',
                   style: AppTextStyles.semiBold14.copyWith(
                     fontSize: 11,
                     letterSpacing: 2.0,
@@ -53,7 +53,7 @@ class LoginView extends GetView<LoginController> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Sign in to access your curated wardrobe, private trunk shows, and recent orders.',
+                  'Sign in to access your saved wishlist, shopping bag, and recent orders.',
                   style: AppTextStyles.regular14.copyWith(
                     height: 1.5,
                     color: secondaryTextColor,
@@ -184,9 +184,9 @@ class LoginView extends GetView<LoginController> {
                 const SizedBox(height: 20),
                 const AuthNoteCard(
                   icon: Icons.auto_awesome_outlined,
-                  title: 'Personal Styling Profile',
+                  title: 'Personal Account',
                   subtitle:
-                      'Sign in to resume saved sizing and atelier fitting notes',
+                      'Sign in to sync your saved items, bag, and preferences',
                 ),
                 const SizedBox(height: 22),
                 Row(
@@ -239,7 +239,7 @@ class LoginView extends GetView<LoginController> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'ATELIER CONCIERGE',
+              'HELP & SUPPORT',
               style: AppTextStyles.semiBold14.copyWith(
                 fontSize: 11,
                 letterSpacing: 1.8,
@@ -248,7 +248,7 @@ class LoginView extends GetView<LoginController> {
             ),
             const SizedBox(height: 6),
             Text(
-              'Client Portal Assistance',
+              'Sign-In Assistance',
               style: AppTextStyles.bold20.copyWith(
                 color: theme.colorScheme.onSurface,
               ),

@@ -3,8 +3,8 @@ import 'package:e_commerce_app/core/constants/catalog_constants.dart';
 import 'package:e_commerce_app/core/models/categories_response_model.dart';
 import 'package:e_commerce_app/core/repositories/product_repository.dart';
 import 'package:e_commerce_app/core/services/api_service.dart';
-import 'package:e_commerce_app/core/services/atelier_store_service.dart';
-import 'package:e_commerce_app/core/utils/helpers/atelier_feedback.dart';
+import 'package:e_commerce_app/core/services/app_store_service.dart';
+import 'package:e_commerce_app/core/utils/helpers/feedback_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -13,7 +13,7 @@ class CategoriesController extends GetxController {
   CategoriesController(this._productRepository);
 
   final ProductRepository _productRepository;
-  final AtelierStoreService _store = AtelierStoreService.to;
+  final AppStoreService _store = AppStoreService.to;
   final TextEditingController searchController = TextEditingController();
   final FocusNode searchFocusNode = FocusNode();
 
@@ -208,9 +208,9 @@ class CategoriesController extends GetxController {
   }
 
   void requestConsultation() {
-    AtelierFeedback.showInfo(
-      'Bespoke Concierge',
-      'Consultation request preview sent to our Paris & Milan stylists.',
+    FeedbackHelper.showInfo(
+      'Help & Support',
+      'Reach out to our customer support team for quick sizing guidance.',
     );
   }
 

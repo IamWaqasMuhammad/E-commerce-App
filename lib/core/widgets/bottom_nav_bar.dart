@@ -1,13 +1,13 @@
 import 'package:e_commerce_app/app/routes/app_routes.dart';
 import 'package:e_commerce_app/core/constants/app_colors.dart';
 import 'package:e_commerce_app/core/constants/app_text_style.dart';
-import 'package:e_commerce_app/core/services/atelier_store_service.dart';
+import 'package:e_commerce_app/core/services/app_store_service.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-/// Shared floating editorial bottom navigation bar matching the 5-tab Aurelia Studio layout.
-class AtelierBottomNavBar extends StatelessWidget {
-  const AtelierBottomNavBar({
+/// Shared floating bottom navigation bar matching the 5-tab Zayra layout.
+class BottomNavBar extends StatelessWidget {
+  const BottomNavBar({
     super.key,
     required this.currentIndex,
     this.cartBadgeCount = 0,
@@ -107,7 +107,7 @@ class AtelierBottomNavBar extends StatelessWidget {
             ),
             child: Obx(() {
               // Subscribe to active language so tab labels rebuild immediately on locale switch.
-              AtelierStoreService.to.selectedLanguage.value;
+              AppStoreService.to.selectedLanguage.value;
 
               return Row(
                 children: List<Widget>.generate(_items.length, (index) {

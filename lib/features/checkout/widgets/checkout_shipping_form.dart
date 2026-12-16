@@ -118,7 +118,7 @@ class CheckoutShippingForm extends StatelessWidget {
               maxLines: 2,
               decoration: InputDecoration(
                 labelText: 'Courier Instructions (Optional)',
-                hintText: 'Gate code, concierge drop-off...',
+                hintText: 'Gate code, reception drop-off...',
                 fillColor: theme.scaffoldBackgroundColor,
               ),
             ),

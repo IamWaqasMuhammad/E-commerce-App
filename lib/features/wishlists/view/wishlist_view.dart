@@ -2,10 +2,10 @@ import 'package:e_commerce_app/app/routes/app_routes.dart';
 import 'package:e_commerce_app/core/constants/app_colors.dart';
 import 'package:e_commerce_app/core/constants/app_text_style.dart';
 import 'package:e_commerce_app/core/constants/catalog_constants.dart';
-import 'package:e_commerce_app/core/services/atelier_store_service.dart';
-import 'package:e_commerce_app/core/widgets/atelier_app_header.dart';
-import 'package:e_commerce_app/core/widgets/atelier_bottom_nav_bar.dart';
-import 'package:e_commerce_app/core/widgets/atelier_state_view.dart';
+import 'package:e_commerce_app/core/services/app_store_service.dart';
+import 'package:e_commerce_app/core/widgets/app_header.dart';
+import 'package:e_commerce_app/core/widgets/bottom_nav_bar.dart';
+import 'package:e_commerce_app/core/widgets/state_view.dart';
 import 'package:e_commerce_app/features/wishlists/controller/wishlist_controller.dart';
 import 'package:e_commerce_app/features/wishlists/widgets/wishlist_item_card.dart';
 import 'package:flutter/material.dart';
@@ -40,7 +40,7 @@ class WishlistView extends GetView<WishlistController> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                AtelierAppHeader(
+                AppHeader(
                   showBackButton: true,
                   onBackTap: () => Get.offNamed<void>(AppRoutes.home),
                 ),
@@ -50,7 +50,7 @@ class WishlistView extends GetView<WishlistController> {
                   children: [
                     Expanded(
                       child: Text(
-                        'CURATED ARCHIVE · SAVED PIECES',
+                        'SAVED ITEMS',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppTextStyles.semiBold14.copyWith(
@@ -108,7 +108,7 @@ class WishlistView extends GetView<WishlistController> {
         ),
       ),
       bottomNavigationBar: Obx(
-        () => AtelierBottomNavBar(
+        () => BottomNavBar(
           currentIndex: 2,
           cartBadgeCount: controller.cartBadgeCount,
         ),
@@ -117,39 +117,39 @@ class WishlistView extends GetView<WishlistController> {
   }
 
   Widget _buildBody(BuildContext context) {
-    AtelierStoreService.to.selectedLanguage.value;
+    AppStoreService.to.selectedLanguage.value;
     switch (controller.viewState.value) {
       case ViewState.loading:
-        return const AtelierLoadingBlock(
-          label: 'LOADING SAVED PIECES...',
-          style: AtelierLoadingStyle.list,
+        return const LoadingBlock(
+          label: 'LOADING SAVED ITEMS...',
+          style: LoadingStyle.list,
         );
       case ViewState.error:
-        return AtelierStateCard(
+        return StateCard(
           icon: Icons.cloud_off_rounded,
           title: 'Unable to Load Wishlist',
-          subtitle: 'Could not load your saved pieces right now.',
+          subtitle: 'Could not load your saved items right now.',
           actionLabel: 'RETRY',
           onAction: controller.retryLoad,
           isError: true,
         );
       case ViewState.empty:
-        return AtelierStateCard(
+        return StateCard(
           icon: Icons.favorite_border_rounded,
           title: 'wishlist_empty_title'.tr,
           subtitle:
-              'Save coats, knitwear, and leathergoods you love while browsing the atelier.',
-          actionLabel: 'explore_archive'.tr,
+              'Save clothing, footwear, and accessories you love while browsing.',
+          actionLabel: 'explore_shop'.tr,
           onAction: controller.exploreCollection,
         );
       case ViewState.data:
         final items = controller.filteredItems;
         if (items.isEmpty) {
-          return AtelierStateCard(
+          return StateCard(
             icon: Icons.filter_alt_off_outlined,
-            title: 'No Saved Pieces in This Edit',
+            title: 'No Saved Items in This Category',
             subtitle:
-                'None of your saved pieces match the selected category filter.',
+                'None of your saved items match the selected category filter.',
             actionLabel: 'SHOW ALL',
             onAction: controller.resetFilter,
           );

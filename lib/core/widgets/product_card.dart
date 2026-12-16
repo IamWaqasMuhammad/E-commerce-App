@@ -1,12 +1,12 @@
 import 'package:e_commerce_app/core/constants/app_colors.dart';
 import 'package:e_commerce_app/core/constants/app_text_style.dart';
 import 'package:e_commerce_app/core/models/product_model.dart';
-import 'package:e_commerce_app/core/widgets/atelier_product_image.dart';
+import 'package:e_commerce_app/core/widgets/product_image.dart';
 import 'package:flutter/material.dart';
 
 /// Reusable 2-column catalog product card supporting Light & Dark themes.
-class AtelierProductCard extends StatelessWidget {
-  const AtelierProductCard({
+class ProductCard extends StatelessWidget {
+  const ProductCard({
     super.key,
     required this.product,
     required this.isWishlisted,
@@ -52,7 +52,7 @@ class AtelierProductCard extends StatelessWidget {
                   children: [
                     ClipRRect(
                       borderRadius: BorderRadius.circular(10),
-                      child: AtelierProductImage(
+                      child: ProductImage(
                         imageUrl: product.imageUrl,
                         placeholderIconSize: 32,
                       ),

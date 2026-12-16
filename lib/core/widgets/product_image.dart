@@ -2,8 +2,8 @@ import 'package:e_commerce_app/core/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 
 /// Renders either remote `http(s)` product URLs or local `assets/...` images seamlessly.
-class AtelierProductImage extends StatelessWidget {
-  const AtelierProductImage({
+class ProductImage extends StatelessWidget {
+  const ProductImage({
     super.key,
     required this.imageUrl,
     this.fit = BoxFit.cover,

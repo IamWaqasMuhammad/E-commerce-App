@@ -1,11 +1,11 @@
 import 'package:e_commerce_app/core/models/product_model.dart';
-import 'package:e_commerce_app/core/services/atelier_store_service.dart';
+import 'package:e_commerce_app/core/services/app_store_service.dart';
 
 /// Encapsulates wishlist persistence and catalog synchronization.
 class WishlistRepository {
   WishlistRepository(this._store);
 
-  final AtelierStoreService _store;
+  final AppStoreService _store;
 
   Future<List<ProductModel>> fetchWishlist() async {
     await Future<void>.delayed(const Duration(milliseconds: 200));

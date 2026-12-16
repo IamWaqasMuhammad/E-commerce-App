@@ -1,16 +1,16 @@
 import 'package:e_commerce_app/core/constants/app_colors.dart';
 import 'package:e_commerce_app/core/constants/app_text_style.dart';
 import 'package:e_commerce_app/core/constants/catalog_constants.dart';
-import 'package:e_commerce_app/core/widgets/atelier_app_header.dart';
-import 'package:e_commerce_app/core/widgets/atelier_product_card.dart';
-import 'package:e_commerce_app/core/widgets/atelier_state_view.dart';
+import 'package:e_commerce_app/core/widgets/app_header.dart';
+import 'package:e_commerce_app/core/widgets/product_card.dart';
+import 'package:e_commerce_app/core/widgets/state_view.dart';
 import 'package:e_commerce_app/features/search/controller/search_controller.dart';
 import 'package:e_commerce_app/features/search/widgets/search_recent_list.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-/// Instant search & discovery screen matching HTML Screen 9.
-class SearchView extends GetView<AtelierSearchController> {
+/// Instant search & discovery screen.
+class SearchView extends GetView<ProductSearchController> {
   const SearchView({super.key});
 
   @override
@@ -33,7 +33,7 @@ class SearchView extends GetView<AtelierSearchController> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const AtelierAppHeader(showBackButton: true),
+              const AppHeader(showBackButton: true),
               const SizedBox(height: 18),
               TextField(
                 controller: controller.searchTextController,
@@ -151,9 +151,9 @@ class SearchView extends GetView<AtelierSearchController> {
   Widget _buildPreviewResults(BuildContext context) {
     switch (controller.viewState.value) {
       case ViewState.loading:
-        return const AtelierLoadingBlock(label: 'SEARCHING ARCHIVE...');
+        return const LoadingBlock(label: 'SEARCHING PRODUCTS...');
       case ViewState.error:
-        return AtelierStateCard(
+        return StateCard(
           icon: Icons.cloud_off_rounded,
           title: 'Search Unavailable',
           subtitle: controller.errorMessage.value,
@@ -162,11 +162,11 @@ class SearchView extends GetView<AtelierSearchController> {
           isError: true,
         );
       case ViewState.empty:
-        return AtelierStateCard(
+        return StateCard(
           icon: Icons.search_off_rounded,
-          title: 'No Matching Pieces',
+          title: 'No Matching Products',
           subtitle:
-              'No garments matched "${controller.query.value}". Try another keyword or trend.',
+              'No items matched "${controller.query.value}". Try another keyword or trend.',
           actionLabel: 'CLEAR SEARCH',
           onAction: controller.clearQuery,
         );
@@ -185,7 +185,7 @@ class SearchView extends GetView<AtelierSearchController> {
           itemBuilder: (context, index) {
             final product = items[index];
             return Obx(
-              () => AtelierProductCard(
+              () => ProductCard(
                 product: product,
                 isWishlisted: controller.isWishlisted(product.id),
                 onTap: () => controller.openProductPreview(product),
@@ -202,7 +202,7 @@ class SearchView extends GetView<AtelierSearchController> {
 class _ApiFilterChipsRow extends StatelessWidget {
   const _ApiFilterChipsRow({required this.controller});
 
-  final AtelierSearchController controller;
+  final ProductSearchController controller;
 
   @override
   Widget build(BuildContext context) {
@@ -233,10 +233,10 @@ class _ApiFilterChipsRow extends StatelessWidget {
           height: 36,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
-            itemCount: AtelierSearchController.genderFilters.length,
+            itemCount: ProductSearchController.genderFilters.length,
             separatorBuilder: (_, _) => const SizedBox(width: 8),
             itemBuilder: (context, index) {
-              final gender = AtelierSearchController.genderFilters[index];
+              final gender = ProductSearchController.genderFilters[index];
               return Obx(() {
                 final isSelected = controller.selectedGender.value == gender;
                 return ChoiceChip(
@@ -271,10 +271,10 @@ class _ApiFilterChipsRow extends StatelessWidget {
           height: 36,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
-            itemCount: AtelierSearchController.typeFilters.length,
+            itemCount: ProductSearchController.typeFilters.length,
             separatorBuilder: (_, _) => const SizedBox(width: 8),
             itemBuilder: (context, index) {
-              final type = AtelierSearchController.typeFilters[index];
+              final type = ProductSearchController.typeFilters[index];
               return Obx(() {
                 final isSelected = controller.selectedType.value == type;
                 return ChoiceChip(

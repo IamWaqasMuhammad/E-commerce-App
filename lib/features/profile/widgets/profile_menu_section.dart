@@ -16,7 +16,7 @@ class ProfileMenuSection extends StatelessWidget {
     required this.onOpenCart,
     required this.onOpenOrderHistory,
     required this.onOpenSettings,
-    required this.onOpenConcierge,
+    required this.onOpenSupport,
     required this.onSignOut,
   });
 
@@ -29,7 +29,7 @@ class ProfileMenuSection extends StatelessWidget {
   final VoidCallback onOpenCart;
   final VoidCallback onOpenOrderHistory;
   final VoidCallback onOpenSettings;
-  final VoidCallback onOpenConcierge;
+  final VoidCallback onOpenSupport;
   final VoidCallback onSignOut;
 
   @override
@@ -80,7 +80,7 @@ class ProfileMenuSection extends StatelessWidget {
                   ),
                 ),
                 subtitle: Text(
-                  isDarkMode ? 'Atelier Noir active' : 'Atelier Ivory active',
+                  isDarkMode ? 'Dark theme enabled' : 'Light theme enabled',
                   style: AppTextStyles.regular12,
                 ),
                 activeThumbColor: colorScheme.primary,
@@ -116,8 +116,8 @@ class ProfileMenuSection extends StatelessWidget {
               Divider(height: 1, color: borderColor),
               _MenuTile(
                 icon: Icons.support_agent_outlined,
-                title: 'atelier_concierge'.tr,
-                onTap: onOpenConcierge,
+                title: 'help_support'.tr,
+                onTap: onOpenSupport,
               ),
               Divider(height: 1, color: borderColor),
               _MenuTile(

@@ -3,17 +3,17 @@ import 'dart:async';
 import 'package:e_commerce_app/app/routes/app_routes.dart';
 import 'package:e_commerce_app/core/constants/catalog_constants.dart';
 import 'package:e_commerce_app/core/models/product_model.dart';
-import 'package:e_commerce_app/core/services/atelier_store_service.dart';
-import 'package:e_commerce_app/core/utils/helpers/atelier_feedback.dart';
+import 'package:e_commerce_app/core/services/app_store_service.dart';
+import 'package:e_commerce_app/core/utils/helpers/feedback_helper.dart';
 import 'package:e_commerce_app/features/wishlists/repository/wishlist_repository.dart';
 import 'package:get/get.dart';
 
-/// Manages saved wishlist pieces, filter tabs, bag transfers, and 4-state UI.
+/// Manages saved wishlist items, filter tabs, bag transfers, and 4-state UI.
 class WishlistController extends GetxController {
   WishlistController(this._repository, this._store);
 
   final WishlistRepository _repository;
-  final AtelierStoreService _store;
+  final AppStoreService _store;
 
   List<String> get filterChips {
     if (savedItems.isEmpty) return CatalogConstants.homeFilterChips;
@@ -93,16 +93,16 @@ class WishlistController extends GetxController {
   void removeItem(ProductModel product) {
     _repository.removeItem(product.id);
     _syncViewState();
-    AtelierFeedback.showInfo(
+    FeedbackHelper.showInfo(
       'Removed from Wishlist',
-      '${product.title} removed from saved pieces.',
+      '${product.title} removed from saved items.',
     );
   }
 
   void moveToBag(ProductModel product) {
     _repository.moveToBag(product);
     _syncViewState();
-    AtelierFeedback.showSuccess(
+    FeedbackHelper.showSuccess(
       'Moved to Bag',
       '${product.title} added to your shopping bag.',
     );
@@ -113,9 +113,9 @@ class WishlistController extends GetxController {
     if (items.isEmpty) return;
     _repository.moveAllToBag(items);
     _syncViewState();
-    AtelierFeedback.showSuccess(
+    FeedbackHelper.showSuccess(
       'Bag Updated',
-      '${items.length} curated pieces moved to your bag.',
+      '${items.length} saved items moved to your bag.',
     );
   }
 
@@ -123,9 +123,9 @@ class WishlistController extends GetxController {
     if (savedItems.isEmpty) return;
     _repository.clearAll();
     _syncViewState();
-    AtelierFeedback.showInfo(
+    FeedbackHelper.showInfo(
       'Wishlist Cleared',
-      'All saved pieces have been removed.',
+      'All saved items have been removed.',
     );
   }
 

@@ -2,9 +2,9 @@ import 'package:e_commerce_app/core/constants/app_colors.dart';
 import 'package:e_commerce_app/core/constants/app_text_style.dart';
 import 'package:e_commerce_app/core/constants/catalog_constants.dart';
 import 'package:e_commerce_app/core/models/order_model.dart';
-import 'package:e_commerce_app/core/services/atelier_store_service.dart';
-import 'package:e_commerce_app/core/widgets/atelier_app_header.dart';
-import 'package:e_commerce_app/core/widgets/atelier_state_view.dart';
+import 'package:e_commerce_app/core/services/app_store_service.dart';
+import 'package:e_commerce_app/core/widgets/app_header.dart';
+import 'package:e_commerce_app/core/widgets/state_view.dart';
 import 'package:e_commerce_app/features/profile/controller/order_history_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -37,14 +37,14 @@ class OrderHistoryView extends GetView<OrderHistoryController> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const AtelierAppHeader(showBackButton: true),
+                const AppHeader(showBackButton: true),
                 const SizedBox(height: 18),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Expanded(
                       child: Text(
-                        'CLIENT ORDERS · ARCHIVE',
+                        'MY ORDERS',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppTextStyles.semiBold14.copyWith(
@@ -105,15 +105,15 @@ class OrderHistoryView extends GetView<OrderHistoryController> {
   }
 
   Widget _buildBody(BuildContext context) {
-    AtelierStoreService.to.selectedLanguage.value;
+    AppStoreService.to.selectedLanguage.value;
     switch (controller.viewState.value) {
       case ViewState.loading:
-        return const AtelierLoadingBlock(
+        return const LoadingBlock(
           label: 'LOADING ORDER HISTORY...',
-          style: AtelierLoadingStyle.list,
+          style: LoadingStyle.list,
         );
       case ViewState.error:
-        return AtelierStateCard(
+        return StateCard(
           icon: Icons.cloud_off_rounded,
           title: 'Unable to Load Orders',
           subtitle: 'Could not retrieve your order history right now.',
@@ -122,18 +122,18 @@ class OrderHistoryView extends GetView<OrderHistoryController> {
           isError: true,
         );
       case ViewState.empty:
-        return AtelierStateCard(
+        return StateCard(
           icon: Icons.receipt_long_outlined,
           title: 'No Orders Yet',
           subtitle:
               'Once you place an order, its fulfillment timeline will appear here.',
-          actionLabel: 'explore_archive'.tr,
+          actionLabel: 'explore_shop'.tr,
           onAction: controller.exploreCollection,
         );
       case ViewState.data:
         final filtered = controller.filteredOrders;
         if (filtered.isEmpty) {
-          return AtelierStateCard(
+          return StateCard(
             icon: Icons.filter_alt_off_outlined,
             title: 'No Matching Orders',
             subtitle: 'No orders match the selected delivery status filter.',
@@ -149,7 +149,7 @@ class OrderHistoryView extends GetView<OrderHistoryController> {
           separatorBuilder: (_, _) => const SizedBox(height: 12),
           itemBuilder: (context, index) {
             final order = filtered[index];
-            return _OrderArchiveCard(
+            return _OrderSummaryCard(
               order: order,
               formattedTotal: controller.formatPrice(order.total),
               onTap: () => controller.viewOrderDetails(order),
@@ -218,8 +218,8 @@ class _OrderStatusFilterRow extends StatelessWidget {
   }
 }
 
-class _OrderArchiveCard extends StatelessWidget {
-  const _OrderArchiveCard({
+class _OrderSummaryCard extends StatelessWidget {
+  const _OrderSummaryCard({
     required this.order,
     required this.formattedTotal,
     required this.onTap,

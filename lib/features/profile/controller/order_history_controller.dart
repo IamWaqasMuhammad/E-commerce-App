@@ -3,8 +3,8 @@ import 'package:e_commerce_app/core/constants/app_colors.dart';
 import 'package:e_commerce_app/core/constants/app_text_style.dart';
 import 'package:e_commerce_app/core/constants/catalog_constants.dart';
 import 'package:e_commerce_app/core/models/order_model.dart';
-import 'package:e_commerce_app/core/services/atelier_store_service.dart';
-import 'package:e_commerce_app/core/utils/helpers/atelier_feedback.dart';
+import 'package:e_commerce_app/core/services/app_store_service.dart';
+import 'package:e_commerce_app/core/utils/helpers/feedback_helper.dart';
 import 'package:e_commerce_app/features/profile/repository/profile_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -14,7 +14,7 @@ class OrderHistoryController extends GetxController {
   OrderHistoryController(this._repository, this._store);
 
   final ProfileRepository _repository;
-  final AtelierStoreService _store;
+  final AppStoreService _store;
 
   static const List<String> statusFilters = <String>[
     'ALL',
@@ -75,7 +75,7 @@ class OrderHistoryController extends GetxController {
   }
 
   void viewOrderDetails(OrderModel order) {
-    AtelierFeedback.showCustomDialog(
+    FeedbackHelper.showCustomDialog(
       eyebrow: 'ORDER SUMMARY',
       title: order.id,
       icon: Icons.receipt_long_outlined,

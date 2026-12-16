@@ -49,10 +49,10 @@ class ProductDetailsRepository {
   List<String> buildColorOptions(ProductModel product) {
     final baseColor = product.subtitle.contains('·')
         ? product.subtitle.split('·').first.trim()
-        : 'Atelier Signature';
+        : 'Default';
     final options = <String>[baseColor];
     for (final tone in const <String>[
-      'Atelier Noir',
+      'Charcoal Black',
       'Warm Camel',
       'Espresso',
     ]) {

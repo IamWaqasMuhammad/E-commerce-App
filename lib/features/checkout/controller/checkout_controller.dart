@@ -2,8 +2,8 @@ import 'package:e_commerce_app/app/routes/app_routes.dart';
 import 'package:e_commerce_app/core/constants/catalog_constants.dart';
 import 'package:e_commerce_app/core/models/cart_item_model.dart';
 import 'package:e_commerce_app/core/models/order_model.dart';
-import 'package:e_commerce_app/core/services/atelier_store_service.dart';
-import 'package:e_commerce_app/core/utils/helpers/atelier_feedback.dart';
+import 'package:e_commerce_app/core/services/app_store_service.dart';
+import 'package:e_commerce_app/core/utils/helpers/feedback_helper.dart';
 import 'package:e_commerce_app/features/checkout/repository/checkout_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -13,7 +13,7 @@ class CheckoutController extends GetxController {
   CheckoutController(this._repository, this._store);
 
   final CheckoutRepository _repository;
-  final AtelierStoreService _store;
+  final AppStoreService _store;
 
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
@@ -117,7 +117,7 @@ class CheckoutController extends GetxController {
   Future<void> placeOrder() async {
     if (isPlacingOrder.value || items.isEmpty) return;
     if (!(formKey.currentState?.validate() ?? false)) {
-      AtelierFeedback.showError(
+      FeedbackHelper.showError(
         'Missing Delivery Details',
         'Please complete all required shipping fields.',
       );
@@ -138,7 +138,7 @@ class CheckoutController extends GetxController {
     placedOrder.value = order;
     isPlacingOrder.value = false;
 
-    AtelierFeedback.showSuccess(
+    FeedbackHelper.showSuccess(
       'Order Placed · ${order.id}',
       'Thank you! Your Cash on Delivery order is confirmed.',
     );

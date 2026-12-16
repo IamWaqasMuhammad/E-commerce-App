@@ -1,6 +1,6 @@
 import 'package:e_commerce_app/app/routes/app_routes.dart';
 import 'package:e_commerce_app/core/services/storage_service.dart';
-import 'package:e_commerce_app/core/utils/helpers/atelier_feedback.dart';
+import 'package:e_commerce_app/core/utils/helpers/feedback_helper.dart';
 import 'package:e_commerce_app/features/auth/repository/auth_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -85,7 +85,7 @@ class LoginController extends GetxController {
     isLoading.value = false;
 
     if (!result.success) {
-      AtelierFeedback.showError('Sign In Failed', result.message);
+      FeedbackHelper.showError('Sign In Failed', result.message);
       return;
     }
 
@@ -95,7 +95,7 @@ class LoginController extends GetxController {
     );
     await _storageService.setOnboardingCompleted(true);
 
-    AtelierFeedback.showSuccess('Welcome Back', result.message);
+    FeedbackHelper.showSuccess('Welcome Back', result.message);
     Get.offAllNamed<void>(AppRoutes.home);
   }
 
@@ -107,16 +107,16 @@ class LoginController extends GetxController {
     isSocialLoading.value = false;
 
     if (result.isCancelled) {
-      AtelierFeedback.showInfo('Google Sign-In', result.message);
+      FeedbackHelper.showInfo('Google Sign-In', result.message);
       return;
     }
     if (!result.success) {
-      AtelierFeedback.showError('Google Sign-In Failed', result.message);
+      FeedbackHelper.showError('Google Sign-In Failed', result.message);
       return;
     }
 
     await _storageService.setOnboardingCompleted(true);
-    AtelierFeedback.showSuccess('Welcome Back', result.message);
+    FeedbackHelper.showSuccess('Welcome Back', result.message);
     if (_authRepository.hasActiveSession()) {
       Get.offAllNamed<void>(AppRoutes.home);
     }

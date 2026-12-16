@@ -4,8 +4,8 @@ import 'package:e_commerce_app/core/constants/app_text_style.dart';
 import 'package:e_commerce_app/core/constants/catalog_constants.dart';
 import 'package:e_commerce_app/core/models/order_model.dart';
 import 'package:e_commerce_app/core/models/user_model.dart';
-import 'package:e_commerce_app/core/services/atelier_store_service.dart';
-import 'package:e_commerce_app/core/utils/helpers/atelier_feedback.dart';
+import 'package:e_commerce_app/core/services/app_store_service.dart';
+import 'package:e_commerce_app/core/utils/helpers/feedback_helper.dart';
 import 'package:e_commerce_app/features/profile/repository/profile_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -15,7 +15,7 @@ class ProfileController extends GetxController {
   ProfileController(this._repository, this._store);
 
   final ProfileRepository _repository;
-  final AtelierStoreService _store;
+  final AppStoreService _store;
 
   final GlobalKey<FormState> editFormKey = GlobalKey<FormState>();
   final TextEditingController nameController = TextEditingController();
@@ -82,10 +82,10 @@ class ProfileController extends GetxController {
     Get.offNamed<void>(AppRoutes.cart);
   }
 
-  void openConciergeInfo() {
-    AtelierFeedback.showInfo(
-      'Atelier Concierge',
-      'Private stylist & alterations support is available Mon–Sat, 09:00–19:00 CET.',
+  void openSupportInfo() {
+    FeedbackHelper.showInfo(
+      'Help & Support',
+      'Customer support is available Monday to Saturday, 09:00–19:00.',
     );
   }
 
@@ -95,9 +95,9 @@ class ProfileController extends GetxController {
     phoneController.text = current.phone;
     locationController.text = current.location;
 
-    AtelierFeedback.showCustomDialog(
-      eyebrow: 'CLIENT IDENTITY',
-      title: 'Edit Atelier Profile',
+    FeedbackHelper.showCustomDialog(
+      eyebrow: 'PROFILE DETAILS',
+      title: 'Edit Profile',
       icon: Icons.edit_outlined,
       content: Form(
         key: editFormKey,
@@ -164,14 +164,14 @@ class ProfileController extends GetxController {
     );
     isSavingProfile.value = false;
     Get.back<void>();
-    AtelierFeedback.showSuccess(
+    FeedbackHelper.showSuccess(
       'Profile Updated',
-      'Your atelier profile details have been saved.',
+      'Your profile details have been saved.',
     );
   }
 
   void viewOrderDetails(OrderModel order) {
-    AtelierFeedback.showCustomDialog(
+    FeedbackHelper.showCustomDialog(
       eyebrow: 'ORDER SUMMARY',
       title: order.id,
       icon: Icons.receipt_long_outlined,
@@ -214,11 +214,11 @@ class ProfileController extends GetxController {
   }
 
   void confirmSignOut() {
-    AtelierFeedback.showConfirmDialog(
+    FeedbackHelper.showConfirmDialog(
       eyebrow: 'ACCOUNT SESSION',
       title: 'Sign Out',
       message:
-          'Sign out of Aurelia Studio? Your saved wishlist and bag remain ready for your return.',
+          'Sign out of Zayra? Your saved wishlist and bag remain ready for your return.',
       icon: Icons.logout_rounded,
       cancelLabel: 'STAY',
       confirmLabel: 'SIGN OUT',

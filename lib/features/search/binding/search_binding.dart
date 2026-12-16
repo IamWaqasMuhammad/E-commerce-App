@@ -3,7 +3,7 @@ import 'package:e_commerce_app/core/services/api_service.dart';
 import 'package:e_commerce_app/features/search/controller/search_controller.dart';
 import 'package:get/get.dart';
 
-/// Lazily registers [ApiService], [ProductRepository], and [AtelierSearchController].
+/// Lazily registers [ApiService], [ProductRepository], and [ProductSearchController].
 class SearchBinding extends Bindings {
   @override
   void dependencies() {
@@ -16,8 +16,8 @@ class SearchBinding extends Bindings {
         fenix: true,
       );
     }
-    Get.lazyPut<AtelierSearchController>(
-      () => AtelierSearchController(Get.find<ProductRepository>()),
+    Get.lazyPut<ProductSearchController>(
+      () => ProductSearchController(Get.find<ProductRepository>()),
     );
   }
 }

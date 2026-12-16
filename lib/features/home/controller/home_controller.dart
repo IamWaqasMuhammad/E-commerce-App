@@ -5,8 +5,8 @@ import 'package:e_commerce_app/core/constants/catalog_constants.dart';
 import 'package:e_commerce_app/core/models/product_model.dart';
 import 'package:e_commerce_app/core/repositories/product_repository.dart';
 import 'package:e_commerce_app/core/services/api_service.dart';
-import 'package:e_commerce_app/core/services/atelier_store_service.dart';
-import 'package:e_commerce_app/core/utils/helpers/atelier_feedback.dart';
+import 'package:e_commerce_app/core/services/app_store_service.dart';
+import 'package:e_commerce_app/core/utils/helpers/feedback_helper.dart';
 import 'package:get/get.dart';
 
 /// Manages Home feed state fetched from `/products`, category chip filtering, and wishlist/bag sync.
@@ -14,14 +14,14 @@ class HomeController extends GetxController {
   HomeController(this._productRepository);
 
   final ProductRepository _productRepository;
-  final AtelierStoreService _store = AtelierStoreService.to;
+  final AppStoreService _store = AppStoreService.to;
 
   final Rx<ViewState> viewState = ViewState.loading.obs;
   final RxString selectedChip = 'ALL'.obs;
   final RxList<ProductModel> allProducts = <ProductModel>[].obs;
   final RxInt cartCount = 0.obs;
   final RxString errorMessage =
-      'We could not refresh the atelier feed right now. Please try again.'.obs;
+      'We could not refresh the catalog right now. Please try again.'.obs;
 
   Worker? _cartWorker;
 
@@ -48,7 +48,7 @@ class HomeController extends GetxController {
       viewState.value = ViewState.error;
     } catch (_) {
       errorMessage.value =
-          'We could not refresh the atelier feed right now. Please try again.';
+          'We could not refresh the catalog right now. Please try again.';
       viewState.value = ViewState.error;
     }
   }
@@ -63,7 +63,7 @@ class HomeController extends GetxController {
       if (allProducts.isEmpty) {
         viewState.value = ViewState.error;
       } else {
-        AtelierFeedback.showError('Refresh Failed', error.message);
+        FeedbackHelper.showError('Refresh Failed', error.message);
       }
     }
   }
@@ -127,14 +127,14 @@ class HomeController extends GetxController {
   void toggleWishlist(ProductModel product) {
     final added = _store.toggleWishlist(product);
     if (!added) {
-      AtelierFeedback.showInfo(
+      FeedbackHelper.showInfo(
         'Wishlist Updated',
-        'Removed ${product.title} from saved pieces.',
+        'Removed ${product.title} from saved items.',
       );
     } else {
-      AtelierFeedback.showSuccess(
+      FeedbackHelper.showSuccess(
         'Saved to Wishlist',
-        '${product.title} added to your curated wishlist.',
+        '${product.title} added to your wishlist.',
       );
     }
   }
@@ -142,7 +142,7 @@ class HomeController extends GetxController {
   void addToBag(ProductModel product) {
     _store.addToCart(product);
     cartCount.value = _store.cartTotalQuantity;
-    AtelierFeedback.showSuccess(
+    FeedbackHelper.showSuccess(
       'Added to Bag',
       '${product.title} (${_store.formatPrice(product.price)}) added.',
     );
@@ -161,9 +161,9 @@ class HomeController extends GetxController {
   }
 
   void bookFittingConsultation() {
-    AtelierFeedback.showInfo(
-      'Atelier Concierge',
-      'Private virtual fitting request preview triggered.',
+    FeedbackHelper.showInfo(
+      'Size & Fit Help',
+      'Contact support for quick garment sizing and measurement guidance.',
     );
   }
 

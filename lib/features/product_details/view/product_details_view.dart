@@ -1,8 +1,8 @@
 import 'package:e_commerce_app/core/constants/app_colors.dart';
 import 'package:e_commerce_app/core/constants/app_text_style.dart';
 import 'package:e_commerce_app/core/constants/catalog_constants.dart';
-import 'package:e_commerce_app/core/widgets/atelier_product_card.dart';
-import 'package:e_commerce_app/core/widgets/atelier_state_view.dart';
+import 'package:e_commerce_app/core/widgets/product_card.dart';
+import 'package:e_commerce_app/core/widgets/state_view.dart';
 import 'package:e_commerce_app/features/product_details/controller/product_details_controller.dart';
 import 'package:e_commerce_app/features/product_details/widgets/product_details_bottom_bar.dart';
 import 'package:e_commerce_app/features/product_details/widgets/product_gallery_header.dart';
@@ -38,18 +38,18 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
             case ViewState.loading:
               return const SingleChildScrollView(
                 padding: EdgeInsets.all(20),
-                child: AtelierLoadingBlock(
-                  label: 'LOADING GARMENT ARCHIVE...',
-                  style: AtelierLoadingStyle.detail,
+                child: LoadingBlock(
+                  label: 'LOADING PRODUCT DETAILS...',
+                  style: LoadingStyle.detail,
                 ),
               );
             case ViewState.error:
               return Padding(
                 padding: const EdgeInsets.all(20),
-                child: AtelierStateCard(
+                child: StateCard(
                   icon: Icons.cloud_off_rounded,
-                  title: 'Unable to Load Garment',
-                  subtitle: 'We could not retrieve this piece right now.',
+                  title: 'Unable to Load Product',
+                  subtitle: 'We could not retrieve this item right now.',
                   actionLabel: 'RETRY',
                   onAction: controller.retryLoad,
                   isError: true,
@@ -58,10 +58,10 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
             case ViewState.empty:
               return Padding(
                 padding: const EdgeInsets.all(20),
-                child: AtelierStateCard(
+                child: StateCard(
                   icon: Icons.checkroom_outlined,
-                  title: 'Piece Not Found',
-                  subtitle: 'This archival garment is no longer available.',
+                  title: 'Product Not Found',
+                  subtitle: 'This item is no longer available.',
                   actionLabel: 'GO BACK',
                   onAction: () => Get.back<void>(),
                 ),
@@ -141,7 +141,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                                 child: Text(
                                   item.subtitle.isNotEmpty
                                       ? item.subtitle
-                                      : 'Aurelia Studio Capsule',
+                                      : 'Zayra Apparel',
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: AppTextStyles.regular14.copyWith(
@@ -190,7 +190,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'ATELIER NOTES',
+                                  'PRODUCT DETAILS',
                                   style: AppTextStyles.semiBold14.copyWith(
                                     fontSize: 10,
                                     letterSpacing: 1.6,
@@ -209,7 +209,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                                 Divider(height: 1, color: borderColor),
                                 const SizedBox(height: 12),
                                 Text(
-                                  'Complimentary courier delivery over \$350 · 30-day atelier returns · Cash on Delivery available.',
+                                  'Free delivery over \$350 · 30-day returns · Cash on Delivery available.',
                                   style: AppTextStyles.regular12.copyWith(
                                     height: 1.45,
                                     color: secondaryColor,
@@ -221,7 +221,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                           if (controller.relatedProducts.isNotEmpty) ...[
                             const SizedBox(height: 24),
                             Text(
-                              'CURATED PAIRINGS',
+                              'SIMILAR STYLES',
                               style: AppTextStyles.semiBold14.copyWith(
                                 fontSize: 10,
                                 letterSpacing: 1.8,
@@ -251,7 +251,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                                 final related =
                                     controller.relatedProducts[index];
                                 return Obx(
-                                  () => AtelierProductCard(
+                                  () => ProductCard(
                                     product: related,
                                     isWishlisted: controller
                                         .isProductWishlisted(related.id),

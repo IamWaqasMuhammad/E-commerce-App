@@ -1,4 +1,4 @@
-import 'package:e_commerce_app/core/services/atelier_store_service.dart';
+import 'package:e_commerce_app/core/services/app_store_service.dart';
 import 'package:e_commerce_app/features/auth/repository/auth_repository.dart';
 import 'package:e_commerce_app/features/profile/controller/profile_controller.dart';
 import 'package:e_commerce_app/features/profile/repository/profile_repository.dart';
@@ -8,28 +8,25 @@ import 'package:get/get.dart';
 class ProfileBinding extends Bindings {
   @override
   void dependencies() {
-    if (!Get.isRegistered<AtelierStoreService>()) {
-      Get.lazyPut<AtelierStoreService>(
-        () => AtelierStoreService(),
-        fenix: true,
-      );
+    if (!Get.isRegistered<AppStoreService>()) {
+      Get.lazyPut<AppStoreService>(() => AppStoreService(), fenix: true);
     }
     if (!Get.isRegistered<AuthRepository>()) {
       Get.lazyPut<AuthRepository>(
-        () => SupabaseAuthRepository(Get.find<AtelierStoreService>()),
+        () => SupabaseAuthRepository(Get.find<AppStoreService>()),
         fenix: true,
       );
     }
     Get.lazyPut<ProfileRepository>(
       () => ProfileRepository(
-        Get.find<AtelierStoreService>(),
+        Get.find<AppStoreService>(),
         Get.find<AuthRepository>(),
       ),
     );
     Get.lazyPut<ProfileController>(
       () => ProfileController(
         Get.find<ProfileRepository>(),
-        Get.find<AtelierStoreService>(),
+        Get.find<AppStoreService>(),
       ),
     );
   }

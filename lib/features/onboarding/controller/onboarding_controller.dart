@@ -31,36 +31,36 @@ class OnboardingController extends GetxController {
   final RxInt currentPage = 0.obs;
   final RxInt selectedFeatureIndex = 1.obs;
 
-  static const List<String> atelierHighlights = <String>[
-    'BESPOKE FIT',
-    'RAW LINEN',
-    'CIRCULAR TRACE',
+  static const List<String> featureHighlights = <String>[
+    'TAILORED FIT',
+    'NATURAL LINEN',
+    'FAST DELIVERY',
   ];
 
   static const List<OnboardingSlideData> slides = <OnboardingSlideData>[
     OnboardingSlideData(
       imagePath: 'assets/images/onboarding_1.jpg',
-      editionLabel: 'ED. 04 / AUTUMN',
-      pillLabel: 'ATELIER CAPSULE SERIES',
-      title: 'Refined Modernity in Every Thread',
+      editionLabel: '01 / 03',
+      pillLabel: 'NEW COLLECTION',
+      title: 'Refined Style in Every Thread',
       subtitle:
-          'Discover curated seasonal capsule wardrobes crafted with architectural precision and sustainable Italian cashmere.',
+          'Discover everyday wardrobe essentials and modern seasonal silhouettes crafted for lasting comfort.',
     ),
     OnboardingSlideData(
       imagePath: 'assets/images/onboarding_2.jpg',
-      editionLabel: 'ED. 04 / EDITORIAL',
-      pillLabel: 'SILHOUETTE & FORM',
-      title: 'Effortless Tailoring for Every Season',
+      editionLabel: '02 / 03',
+      pillLabel: 'EFFORTLESS FIT',
+      title: 'Modern Tailoring for Every Season',
       subtitle:
-          'Timeless outerwear, sculptural knitwear, and considered accessories designed to move seamlessly from day to evening.',
+          'Versatile tops, tailored trousers, and everyday accessories designed to pair effortlessly from day to evening.',
     ),
     OnboardingSlideData(
       imagePath: 'assets/images/onboarding_3.jpg',
-      editionLabel: 'ED. 04 / SALON',
-      pillLabel: 'PRIVATE CONCIERGE',
-      title: 'Curated Wardrobe, Delivered to You',
+      editionLabel: '03 / 03',
+      pillLabel: 'SEAMLESS SHOPPING',
+      title: 'Your Wardrobe, Delivered to You',
       subtitle:
-          'Enjoy personalized sizing guidance, priority archive drops, and seamless delivery straight from our Paris & Milan ateliers.',
+          'Enjoy easy size selection, wishlist saving, and reliable doorstep delivery with Cash on Delivery.',
     ),
   ];
 

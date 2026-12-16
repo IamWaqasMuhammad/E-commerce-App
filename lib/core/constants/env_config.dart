@@ -38,7 +38,7 @@ abstract final class EnvConfig {
 
   static String get supabaseRedirectUrl => _read(
     'SUPABASE_REDIRECT_URL',
-    fallback: 'io.supabase.aureliastudio://login-callback/',
+    fallback: 'io.supabase.zayra://login-callback/',
   );
 
   static String get googleWebClientId {

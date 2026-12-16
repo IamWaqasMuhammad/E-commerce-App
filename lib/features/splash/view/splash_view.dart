@@ -4,7 +4,7 @@ import 'package:e_commerce_app/features/splash/controller/splash_controller.dart
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-/// Editorial splash screen for Aurelia Studio with Light & Dark theme support.
+/// Splash screen for Zayra with Light & Dark theme support.
 class SplashView extends GetView<SplashController> {
   const SplashView({super.key});
 
@@ -63,7 +63,7 @@ class SplashView extends GetView<SplashController> {
                     ),
                     alignment: Alignment.center,
                     child: Text(
-                      'A',
+                      'Z',
                       style: AppTextStyles.bold24.copyWith(
                         color: colorScheme.primary,
                       ),
@@ -71,7 +71,7 @@ class SplashView extends GetView<SplashController> {
                   ),
                   const SizedBox(height: 20),
                   Text(
-                    'AURELIA STUDIO',
+                    'ZAYRA',
                     textAlign: TextAlign.center,
                     style: AppTextStyles.bold24.copyWith(
                       letterSpacing: 4.0,
@@ -80,7 +80,7 @@ class SplashView extends GetView<SplashController> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'ATELIER & READY-TO-WEAR',
+                    'MODERN APPAREL & STYLE',
                     textAlign: TextAlign.center,
                     style: AppTextStyles.medium12.copyWith(
                       letterSpacing: 2.6,
@@ -110,7 +110,7 @@ class SplashView extends GetView<SplashController> {
                   ),
                   const Spacer(),
                   Text(
-                    'COLLECTION 2025 • PARIS / MILAN',
+                    'COLLECTION 2026',
                     textAlign: TextAlign.center,
                     style: AppTextStyles.medium12.copyWith(
                       letterSpacing: 2.0,
@@ -119,7 +119,7 @@ class SplashView extends GetView<SplashController> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'AUTUMN • WINTER ARCHIVE',
+                    'EVERYDAY READY-TO-WEAR',
                     textAlign: TextAlign.center,
                     style: AppTextStyles.thin12.copyWith(
                       letterSpacing: 2.0,
@@ -149,7 +149,7 @@ class _TopEditionHeader extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
-          'N° 01 • ÉDITION',
+          'EDITION 01',
           style: AppTextStyles.medium12.copyWith(
             letterSpacing: 1.8,
             color: secondaryTextColor,
@@ -168,7 +168,7 @@ class _TopEditionHeader extends StatelessWidget {
             ),
             const SizedBox(width: 6),
             Text(
-              'SALON PRIVÉ',
+              'ZAYRA STORE',
               style: AppTextStyles.medium12.copyWith(
                 letterSpacing: 1.8,
                 color: secondaryTextColor,

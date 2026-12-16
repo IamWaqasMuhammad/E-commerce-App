@@ -1,17 +1,17 @@
 import 'package:e_commerce_app/core/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 
-/// Animated Light/Dark-aware shimmer surface for editorial skeleton loaders.
-class AtelierShimmer extends StatefulWidget {
-  const AtelierShimmer({super.key, required this.child});
+/// Animated Light/Dark-aware shimmer surface for skeleton loaders.
+class ShimmerLoader extends StatefulWidget {
+  const ShimmerLoader({super.key, required this.child});
 
   final Widget child;
 
   @override
-  State<AtelierShimmer> createState() => _AtelierShimmerState();
+  State<ShimmerLoader> createState() => _ShimmerLoaderState();
 }
 
-class _AtelierShimmerState extends State<AtelierShimmer>
+class _ShimmerLoaderState extends State<ShimmerLoader>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
 
@@ -60,9 +60,9 @@ class _AtelierShimmerState extends State<AtelierShimmer>
   }
 }
 
-/// Rounded skeleton block used inside [AtelierShimmer] layouts.
-class AtelierShimmerBox extends StatelessWidget {
-  const AtelierShimmerBox({
+/// Rounded skeleton block used inside [ShimmerLoader] layouts.
+class ShimmerBox extends StatelessWidget {
+  const ShimmerBox({
     super.key,
     this.width = double.infinity,
     required this.height,

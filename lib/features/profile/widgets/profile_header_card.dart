@@ -76,25 +76,27 @@ class ProfileHeaderCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 9,
-                        vertical: 3,
-                      ),
-                      decoration: BoxDecoration(
-                        color: badgeBg,
-                        borderRadius: BorderRadius.circular(99),
-                      ),
-                      child: Text(
-                        user.memberTier,
-                        style: AppTextStyles.semiBold14.copyWith(
-                          fontSize: 9,
-                          letterSpacing: 1.4,
-                          color: badgeFg,
+                    if (user.memberTier.trim().isNotEmpty) ...[
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 9,
+                          vertical: 3,
+                        ),
+                        decoration: BoxDecoration(
+                          color: badgeBg,
+                          borderRadius: BorderRadius.circular(99),
+                        ),
+                        child: Text(
+                          user.memberTier,
+                          style: AppTextStyles.semiBold14.copyWith(
+                            fontSize: 9,
+                            letterSpacing: 1.4,
+                            color: badgeFg,
+                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 6),
+                      const SizedBox(height: 6),
+                    ],
                     Text(
                       user.name,
                       maxLines: 1,

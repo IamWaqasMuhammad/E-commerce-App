@@ -1,6 +1,6 @@
 import 'package:e_commerce_app/core/constants/env_config.dart';
 import 'package:e_commerce_app/core/localization/app_translations.dart';
-import 'package:e_commerce_app/core/services/atelier_store_service.dart';
+import 'package:e_commerce_app/core/services/app_store_service.dart';
 import 'package:e_commerce_app/core/services/storage_service.dart';
 import 'package:e_commerce_app/core/utils/theme/app_dark_theme.dart';
 import 'package:e_commerce_app/core/utils/theme/app_light_theme.dart';
@@ -22,8 +22,9 @@ Future<void> main() async {
     publishableKey: EnvConfig.supabasePublishableKey,
   );
 
-  final store = AtelierStoreService.to;
+  final store = AppStoreService.to;
   final storage = StorageService.to;
+  await store.loadSavedPreferences(storage);
   final authRepo = Get.put<AuthRepository>(
     SupabaseAuthRepository(store),
     permanent: true,
@@ -49,14 +50,16 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => GetMaterialApp(
-    title: 'Aurelia Studio',
+    title: 'Zayra',
     debugShowCheckedModeBanner: false,
     translations: AppTranslations(),
-    locale: AppTranslations.englishLocale,
+    locale: AppTranslations.localeForLanguage(
+      AppStoreService.to.selectedLanguage.value,
+    ),
     fallbackLocale: AppTranslations.englishLocale,
     theme: AppLightTheme.theme,
     darkTheme: AppDarkTheme.theme,
-    themeMode: ThemeMode.system,
+    themeMode: AppStoreService.to.themeMode.value,
     initialRoute: AppRoutes.splash,
     getPages: AppPages.pages,
   );

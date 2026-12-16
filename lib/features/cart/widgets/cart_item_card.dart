@@ -1,8 +1,8 @@
 import 'package:e_commerce_app/core/constants/app_colors.dart';
 import 'package:e_commerce_app/core/constants/app_text_style.dart';
 import 'package:e_commerce_app/core/models/cart_item_model.dart';
-import 'package:e_commerce_app/core/services/atelier_store_service.dart';
-import 'package:e_commerce_app/core/widgets/atelier_product_image.dart';
+import 'package:e_commerce_app/core/services/app_store_service.dart';
+import 'package:e_commerce_app/core/widgets/product_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -39,7 +39,7 @@ class CartItemCard extends StatelessWidget {
     final secondaryColor = isDark
         ? AppColors.darkTextSecondary
         : AppColors.lightTextSecondary;
-    final store = AtelierStoreService.to;
+    final store = AppStoreService.to;
 
     return Container(
       padding: const EdgeInsets.all(12),
@@ -61,7 +61,7 @@ class CartItemCard extends StatelessWidget {
                   child: SizedBox(
                     width: 88,
                     height: 110,
-                    child: AtelierProductImage(
+                    child: ProductImage(
                       imageUrl: item.product.imageUrl,
                       placeholderIconSize: 28,
                     ),

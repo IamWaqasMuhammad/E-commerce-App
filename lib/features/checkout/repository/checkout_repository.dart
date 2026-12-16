@@ -1,13 +1,13 @@
 import 'package:e_commerce_app/core/models/cart_item_model.dart';
 import 'package:e_commerce_app/core/models/order_model.dart';
-import 'package:e_commerce_app/core/services/atelier_store_service.dart';
+import 'package:e_commerce_app/core/services/app_store_service.dart';
 import 'package:e_commerce_app/features/cart/repository/cart_repository.dart';
 
 /// Encapsulates checkout preparation, shipping calculation, and COD order placement.
 class CheckoutRepository {
   CheckoutRepository(this._store);
 
-  final AtelierStoreService _store;
+  final AppStoreService _store;
 
   static const double expressCourierSurcharge = 18.0;
 

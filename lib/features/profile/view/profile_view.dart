@@ -1,10 +1,10 @@
 import 'package:e_commerce_app/app/routes/app_routes.dart';
 import 'package:e_commerce_app/core/constants/app_text_style.dart';
 import 'package:e_commerce_app/core/constants/catalog_constants.dart';
-import 'package:e_commerce_app/core/services/atelier_store_service.dart';
-import 'package:e_commerce_app/core/widgets/atelier_app_header.dart';
-import 'package:e_commerce_app/core/widgets/atelier_bottom_nav_bar.dart';
-import 'package:e_commerce_app/core/widgets/atelier_state_view.dart';
+import 'package:e_commerce_app/core/services/app_store_service.dart';
+import 'package:e_commerce_app/core/widgets/app_header.dart';
+import 'package:e_commerce_app/core/widgets/bottom_nav_bar.dart';
+import 'package:e_commerce_app/core/widgets/state_view.dart';
 import 'package:e_commerce_app/features/profile/controller/profile_controller.dart';
 import 'package:e_commerce_app/features/profile/widgets/profile_header_card.dart';
 import 'package:e_commerce_app/features/profile/widgets/profile_menu_section.dart';
@@ -33,7 +33,7 @@ class ProfileView extends GetView<ProfileController> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                AtelierAppHeader(
+                AppHeader(
                   showBackButton: true,
                   onBackTap: () => Get.offNamed<void>(AppRoutes.home),
                   trailingIcon: Icons.settings_outlined,
@@ -41,7 +41,7 @@ class ProfileView extends GetView<ProfileController> {
                 ),
                 const SizedBox(height: 18),
                 Text(
-                  'CLIENT ATELIER · ACCOUNT',
+                  'ACCOUNT',
                   style: AppTextStyles.semiBold14.copyWith(
                     fontSize: 10,
                     letterSpacing: 1.8,
@@ -63,7 +63,7 @@ class ProfileView extends GetView<ProfileController> {
         ),
       ),
       bottomNavigationBar: Obx(
-        () => AtelierBottomNavBar(
+        () => BottomNavBar(
           currentIndex: 4,
           cartBadgeCount: controller.cartBadgeCount,
         ),
@@ -72,30 +72,30 @@ class ProfileView extends GetView<ProfileController> {
   }
 
   Widget _buildBody(BuildContext context) {
-    AtelierStoreService.to.selectedLanguage.value;
+    AppStoreService.to.selectedLanguage.value;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     switch (controller.viewState.value) {
       case ViewState.loading:
-        return const AtelierLoadingBlock(
-          label: 'LOADING CLIENT PROFILE...',
-          style: AtelierLoadingStyle.list,
+        return const LoadingBlock(
+          label: 'LOADING PROFILE...',
+          style: LoadingStyle.list,
         );
       case ViewState.error:
-        return AtelierStateCard(
+        return StateCard(
           icon: Icons.cloud_off_rounded,
           title: 'Unable to Load Profile',
-          subtitle: 'Could not retrieve your client details right now.',
+          subtitle: 'Could not retrieve your account details right now.',
           actionLabel: 'RETRY',
           onAction: controller.retryLoad,
           isError: true,
         );
       case ViewState.empty:
-        return AtelierStateCard(
+        return StateCard(
           icon: Icons.person_outline_rounded,
           title: 'Sign In Required',
           subtitle:
-              'Sign in to view your orders, saved pieces, and preferences.',
+              'Sign in to view your orders, saved items, and preferences.',
           actionLabel: 'SIGN IN',
           onAction: () => Get.offAllNamed<void>(AppRoutes.login),
         );
@@ -135,7 +135,7 @@ class ProfileView extends GetView<ProfileController> {
               onOpenCart: controller.openCart,
               onOpenOrderHistory: controller.openOrderHistory,
               onOpenSettings: controller.openSettings,
-              onOpenConcierge: controller.openConciergeInfo,
+              onOpenSupport: controller.openSupportInfo,
               onSignOut: controller.confirmSignOut,
             ),
           ],

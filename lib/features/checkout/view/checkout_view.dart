@@ -3,8 +3,8 @@ import 'package:e_commerce_app/core/constants/app_colors.dart';
 import 'package:e_commerce_app/core/constants/app_text_style.dart';
 import 'package:e_commerce_app/core/constants/catalog_constants.dart';
 import 'package:e_commerce_app/core/models/order_model.dart';
-import 'package:e_commerce_app/core/widgets/atelier_app_header.dart';
-import 'package:e_commerce_app/core/widgets/atelier_state_view.dart';
+import 'package:e_commerce_app/core/widgets/app_header.dart';
+import 'package:e_commerce_app/core/widgets/state_view.dart';
 import 'package:e_commerce_app/features/checkout/controller/checkout_controller.dart';
 import 'package:e_commerce_app/features/checkout/widgets/checkout_order_summary.dart';
 import 'package:e_commerce_app/features/checkout/widgets/checkout_payment_card.dart';
@@ -32,10 +32,10 @@ class CheckoutView extends GetView<CheckoutController> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const AtelierAppHeader(showBackButton: true),
+              const AppHeader(showBackButton: true),
               const SizedBox(height: 18),
               Text(
-                'ATELIER CHECKOUT · COD',
+                'CHECKOUT · CASH ON DELIVERY',
                 style: AppTextStyles.semiBold14.copyWith(
                   fontSize: 10,
                   letterSpacing: 1.8,
@@ -79,12 +79,12 @@ class CheckoutView extends GetView<CheckoutController> {
 
     switch (controller.viewState.value) {
       case ViewState.loading:
-        return const AtelierLoadingBlock(
+        return const LoadingBlock(
           label: 'PREPARING CHECKOUT...',
-          style: AtelierLoadingStyle.list,
+          style: LoadingStyle.list,
         );
       case ViewState.error:
-        return AtelierStateCard(
+        return StateCard(
           icon: Icons.cloud_off_rounded,
           title: 'Checkout Unavailable',
           subtitle: 'Could not prepare your order summary right now.',
@@ -93,11 +93,11 @@ class CheckoutView extends GetView<CheckoutController> {
           isError: true,
         );
       case ViewState.empty:
-        return AtelierStateCard(
+        return StateCard(
           icon: Icons.shopping_bag_outlined,
           title: 'No Items to Checkout',
-          subtitle: 'Add pieces to your shopping bag before checking out.',
-          actionLabel: 'EXPLORE ARCHIVE',
+          subtitle: 'Add items to your shopping bag before checking out.',
+          actionLabel: 'EXPLORE SHOP',
           onAction: () => Get.offAllNamed<void>(AppRoutes.home),
         );
       case ViewState.data:

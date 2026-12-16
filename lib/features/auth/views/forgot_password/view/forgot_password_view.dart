@@ -27,10 +27,7 @@ class ForgotPasswordView extends GetView<ForgotPasswordController> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              AuthTopBar(
-                onBack: controller.backToLogin,
-                centerLabel: 'AURELIA • ATELIER',
-              ),
+              AuthTopBar(onBack: controller.backToLogin, centerLabel: 'ZAYRA'),
               const SizedBox(height: 24),
               Obx(
                 () => controller.isEmailSent.value
@@ -46,9 +43,9 @@ class ForgotPasswordView extends GetView<ForgotPasswordController> {
               const SizedBox(height: 24),
               const AuthNoteCard(
                 icon: Icons.support_agent_outlined,
-                title: 'Concierge Assistance',
+                title: 'Account Support',
                 subtitle:
-                    'Check your spam folder or contact salon support if you no longer have access to this address.',
+                    'Check your spam folder or contact customer support if you no longer have access to this address.',
               ),
               const SizedBox(height: 24),
               Row(
@@ -114,7 +111,7 @@ class _ResetRequestForm extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            'Enter the email address associated with your atelier account and we will send a verification link to reset your password.',
+            'Enter the email address associated with your Zayra account and we will send a verification link to reset your password.',
             style: AppTextStyles.regular14.copyWith(
               height: 1.5,
               color: secondaryTextColor,

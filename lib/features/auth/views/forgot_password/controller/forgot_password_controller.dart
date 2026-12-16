@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:e_commerce_app/app/routes/app_routes.dart';
-import 'package:e_commerce_app/core/utils/helpers/atelier_feedback.dart';
+import 'package:e_commerce_app/core/utils/helpers/feedback_helper.dart';
 import 'package:e_commerce_app/features/auth/repository/auth_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -51,7 +51,7 @@ class ForgotPasswordController extends GetxController {
     isLoading.value = false;
 
     if (!result.success) {
-      AtelierFeedback.showError('Reset Request Failed', result.message);
+      FeedbackHelper.showError('Reset Request Failed', result.message);
       return;
     }
 
@@ -59,7 +59,7 @@ class ForgotPasswordController extends GetxController {
     isEmailSent.value = true;
     _startCooldown();
 
-    AtelierFeedback.showSuccess('Reset Link Dispatched', result.message);
+    FeedbackHelper.showSuccess('Reset Link Dispatched', result.message);
   }
 
   Future<void> resendResetLink() async {
@@ -72,12 +72,12 @@ class ForgotPasswordController extends GetxController {
     isLoading.value = false;
 
     if (!result.success) {
-      AtelierFeedback.showError('Resend Failed', result.message);
+      FeedbackHelper.showError('Resend Failed', result.message);
       return;
     }
 
     _startCooldown();
-    AtelierFeedback.showSuccess('Reset Link Resent', result.message);
+    FeedbackHelper.showSuccess('Reset Link Resent', result.message);
   }
 
   void editEmailAddress() {

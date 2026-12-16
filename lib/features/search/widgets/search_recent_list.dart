@@ -9,7 +9,7 @@ import 'package:get/get.dart';
 class SearchHistoryAndTrends extends StatelessWidget {
   const SearchHistoryAndTrends({super.key, required this.controller});
 
-  final AtelierSearchController controller;
+  final ProductSearchController controller;
 
   @override
   Widget build(BuildContext context) {

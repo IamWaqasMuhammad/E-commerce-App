@@ -12,7 +12,7 @@ class SplashController extends GetxController {
   final AuthRepository _authRepository;
   final StorageService _storageService;
 
-  final RxString statusText = 'INITIALIZING ATELIER'.obs;
+  final RxString statusText = 'INITIALIZING'.obs;
   final RxBool isReady = false.obs;
 
   Timer? _statusTimer;
@@ -26,7 +26,7 @@ class SplashController extends GetxController {
 
   void _startSplashSequence() {
     _statusTimer = Timer(const Duration(milliseconds: 900), () {
-      statusText.value = 'CURATING ARCHIVE';
+      statusText.value = 'LOADING STORE';
     });
 
     _navigationTimer = Timer(const Duration(milliseconds: 2200), () async {

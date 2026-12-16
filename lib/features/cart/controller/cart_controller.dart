@@ -2,8 +2,8 @@ import 'package:e_commerce_app/app/routes/app_routes.dart';
 import 'package:e_commerce_app/core/constants/catalog_constants.dart';
 import 'package:e_commerce_app/core/models/cart_item_model.dart';
 import 'package:e_commerce_app/core/models/product_model.dart';
-import 'package:e_commerce_app/core/services/atelier_store_service.dart';
-import 'package:e_commerce_app/core/utils/helpers/atelier_feedback.dart';
+import 'package:e_commerce_app/core/services/app_store_service.dart';
+import 'package:e_commerce_app/core/utils/helpers/feedback_helper.dart';
 import 'package:e_commerce_app/features/cart/repository/cart_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -13,7 +13,7 @@ class CartController extends GetxController {
   CartController(this._repository, this._store);
 
   final CartRepository _repository;
-  final AtelierStoreService _store;
+  final AppStoreService _store;
 
   final TextEditingController promoController = TextEditingController();
   final FocusNode promoFocusNode = FocusNode();
@@ -99,7 +99,7 @@ class CartController extends GetxController {
   void removeItem(CartItemModel item) {
     _repository.removeItem(item);
     _syncViewState();
-    AtelierFeedback.showInfo(
+    FeedbackHelper.showInfo(
       'Removed from Bag',
       '${item.product.title} was removed from your bag.',
     );
@@ -108,7 +108,7 @@ class CartController extends GetxController {
   void saveForLater(CartItemModel item) {
     _repository.saveForLater(item);
     _syncViewState();
-    AtelierFeedback.showInfo(
+    FeedbackHelper.showInfo(
       'Saved to Wishlist',
       '${item.product.title} moved to your wishlist.',
     );
@@ -118,7 +118,7 @@ class CartController extends GetxController {
     final code = promoController.text.trim().toUpperCase();
     if (code.isEmpty) {
       isPromoError.value = true;
-      promoFeedback.value = 'Enter a promo code such as AURELIA10.';
+      promoFeedback.value = 'Enter a promo code such as ZAYRA10.';
       return;
     }
 
@@ -126,14 +126,14 @@ class CartController extends GetxController {
     if (rate == null) {
       isPromoError.value = true;
       promoFeedback.value =
-          'Code "$code" is invalid. Try AURELIA10, WINTER15, or ATELIER20.';
+          'Code "$code" is invalid. Try ZAYRA10, WELCOME15, or STYLE20.';
       return;
     }
 
     _store.applyPromo(code, rate);
     isPromoError.value = false;
     promoFeedback.value =
-        'Promo $code applied (${(rate * 100).toInt()}% privilege savings).';
+        'Promo $code applied (${(rate * 100).toInt()}% discount).';
   }
 
   void removePromoCode() {

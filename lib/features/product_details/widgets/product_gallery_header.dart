@@ -1,7 +1,7 @@
 import 'package:e_commerce_app/core/constants/app_colors.dart';
 import 'package:e_commerce_app/core/constants/app_text_style.dart';
 import 'package:e_commerce_app/core/models/product_model.dart';
-import 'package:e_commerce_app/core/widgets/atelier_product_image.dart';
+import 'package:e_commerce_app/core/widgets/product_image.dart';
 import 'package:flutter/material.dart';
 
 /// Swipeable garment photography header with floating navigation, bag badge, and wishlist actions.
@@ -54,7 +54,7 @@ class ProductGalleryHeader extends StatelessWidget {
               itemCount: images.length,
               onPageChanged: onPageChanged,
               itemBuilder: (context, index) {
-                return AtelierProductImage(
+                return ProductImage(
                   imageUrl: images[index],
                   placeholderIconSize: 48,
                 );

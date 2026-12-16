@@ -1,11 +1,11 @@
-import 'package:e_commerce_app/core/services/atelier_store_service.dart';
+import 'package:e_commerce_app/core/services/app_store_service.dart';
 import 'package:flutter/material.dart';
 
 /// Encapsulates app preferences, theme persistence, and cache reset actions.
 class SettingsRepository {
   SettingsRepository(this._store);
 
-  final AtelierStoreService _store;
+  final AppStoreService _store;
 
   Future<void> loadPreferences() async {
     await Future<void>.delayed(const Duration(milliseconds: 150));

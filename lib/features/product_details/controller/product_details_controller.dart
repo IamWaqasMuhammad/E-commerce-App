@@ -2,8 +2,8 @@ import 'package:e_commerce_app/app/routes/app_routes.dart';
 import 'package:e_commerce_app/core/constants/app_text_style.dart';
 import 'package:e_commerce_app/core/constants/catalog_constants.dart';
 import 'package:e_commerce_app/core/models/product_model.dart';
-import 'package:e_commerce_app/core/services/atelier_store_service.dart';
-import 'package:e_commerce_app/core/utils/helpers/atelier_feedback.dart';
+import 'package:e_commerce_app/core/services/app_store_service.dart';
+import 'package:e_commerce_app/core/utils/helpers/feedback_helper.dart';
 import 'package:e_commerce_app/features/product_details/repository/product_details_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -13,7 +13,7 @@ class ProductDetailsController extends GetxController {
   ProductDetailsController(this._repository, this._store);
 
   final ProductDetailsRepository _repository;
-  final AtelierStoreService _store;
+  final AppStoreService _store;
 
   final PageController galleryController = PageController();
 
@@ -58,7 +58,7 @@ class ProductDetailsController extends GetxController {
     selectedSize.value = item.sizes.isNotEmpty ? item.sizes.first : 'One Size';
     selectedColor.value = colorOptions.isNotEmpty
         ? colorOptions.first
-        : 'Atelier Signature';
+        : 'Default';
     quantity.value = 1;
     if (galleryController.hasClients) {
       galleryController.jumpToPage(0);
@@ -98,11 +98,11 @@ class ProductDetailsController extends GetxController {
     final item = target ?? product.value;
     if (item == null) return;
     final added = _store.toggleWishlist(item);
-    AtelierFeedback.showInfo(
+    FeedbackHelper.showInfo(
       added ? 'Saved to Wishlist' : 'Removed from Wishlist',
       added
-          ? '${item.title} added to your curated wishlist.'
-          : '${item.title} removed from saved pieces.',
+          ? '${item.title} added to your wishlist.'
+          : '${item.title} removed from saved items.',
     );
   }
 
@@ -115,7 +115,7 @@ class ProductDetailsController extends GetxController {
       color: selectedColor.value,
       quantity: quantity.value,
     );
-    AtelierFeedback.showSuccess(
+    FeedbackHelper.showSuccess(
       'Added to Bag',
       '${item.title} (${selectedSize.value}) × ${quantity.value} added.',
     );
@@ -123,7 +123,7 @@ class ProductDetailsController extends GetxController {
 
   void addRelatedToBag(ProductModel related) {
     _store.addToCart(related);
-    AtelierFeedback.showSuccess(
+    FeedbackHelper.showSuccess(
       'Added to Bag',
       '${related.title} (${formatPrice(related.price)}) added.',
     );
@@ -150,9 +150,9 @@ class ProductDetailsController extends GetxController {
   }
 
   void openSizeGuide() {
-    AtelierFeedback.showCustomDialog(
-      eyebrow: 'GARMENT FIT',
-      title: 'Atelier Size Guide',
+    FeedbackHelper.showCustomDialog(
+      eyebrow: 'SIZE & FIT',
+      title: 'Size Guide',
       icon: Icons.straighten_rounded,
       content: Column(
         mainAxisSize: MainAxisSize.min,

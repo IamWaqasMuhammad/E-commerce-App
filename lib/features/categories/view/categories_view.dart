@@ -2,9 +2,9 @@ import 'package:e_commerce_app/app/routes/app_routes.dart';
 import 'package:e_commerce_app/core/constants/app_colors.dart';
 import 'package:e_commerce_app/core/constants/app_text_style.dart';
 import 'package:e_commerce_app/core/constants/catalog_constants.dart';
-import 'package:e_commerce_app/core/widgets/atelier_app_header.dart';
-import 'package:e_commerce_app/core/widgets/atelier_bottom_nav_bar.dart';
-import 'package:e_commerce_app/core/widgets/atelier_state_view.dart';
+import 'package:e_commerce_app/core/widgets/app_header.dart';
+import 'package:e_commerce_app/core/widgets/bottom_nav_bar.dart';
+import 'package:e_commerce_app/core/widgets/state_view.dart';
 import 'package:e_commerce_app/features/categories/controller/categories_controller.dart';
 import 'package:e_commerce_app/features/categories/widgets/category_tile_card.dart';
 import 'package:flutter/material.dart';
@@ -35,7 +35,7 @@ class CategoriesView extends GetView<CategoriesController> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              AtelierAppHeader(
+              AppHeader(
                 showBackButton: true,
                 onBackTap: () => Get.offNamed<void>(AppRoutes.home),
               ),
@@ -44,7 +44,7 @@ class CategoriesView extends GetView<CategoriesController> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'TAXONOMY & EDITION 04',
+                    'DEPARTMENTS',
                     style: AppTextStyles.semiBold14.copyWith(
                       fontSize: 10,
                       letterSpacing: 1.8,
@@ -82,7 +82,7 @@ class CategoriesView extends GetView<CategoriesController> {
               ),
               const SizedBox(height: 6),
               Text(
-                'Explore 6 curated departments crafted with tactile precision.',
+                'Browse apparel, footwear, and accessories by department.',
                 style: AppTextStyles.regular14.copyWith(
                   height: 1.45,
                   color: secondaryColor,
@@ -121,13 +121,13 @@ class CategoriesView extends GetView<CategoriesController> {
               const SizedBox(height: 18),
               Obx(() => _buildBody(context)),
               const SizedBox(height: 20),
-              _ConciergeConsultCard(onTap: controller.requestConsultation),
+              _StyleSupportCard(onTap: controller.requestConsultation),
             ],
           ),
         ),
       ),
       bottomNavigationBar: Obx(
-        () => AtelierBottomNavBar(
+        () => BottomNavBar(
           currentIndex: 1,
           cartBadgeCount: controller.cartBadgeCount,
         ),
@@ -138,9 +138,9 @@ class CategoriesView extends GetView<CategoriesController> {
   Widget _buildBody(BuildContext context) {
     switch (controller.viewState.value) {
       case ViewState.loading:
-        return const AtelierLoadingBlock(label: 'LOADING DEPARTMENTS...');
+        return const LoadingBlock(label: 'LOADING DEPARTMENTS...');
       case ViewState.error:
-        return AtelierStateCard(
+        return StateCard(
           icon: Icons.cloud_off_rounded,
           title: 'Unable to Load Categories',
           subtitle: controller.errorMessage.value,
@@ -149,7 +149,7 @@ class CategoriesView extends GetView<CategoriesController> {
           isError: true,
         );
       case ViewState.empty:
-        return AtelierStateCard(
+        return StateCard(
           icon: Icons.grid_off_rounded,
           title: 'No Departments Found',
           subtitle: 'No collections are currently available.',
@@ -159,11 +159,10 @@ class CategoriesView extends GetView<CategoriesController> {
       case ViewState.data:
         final departments = controller.filteredDepartments;
         if (departments.isEmpty) {
-          return AtelierStateCard(
+          return StateCard(
             icon: Icons.search_off_rounded,
             title: 'No Matching Department',
-            subtitle:
-                'No curated departments match your current filter or keyword.',
+            subtitle: 'No departments match your current filter or keyword.',
             actionLabel: 'RESET FILTERS',
             onAction: controller.resetFilters,
           );
@@ -250,8 +249,8 @@ class _DisciplineFilterRow extends StatelessWidget {
   }
 }
 
-class _ConciergeConsultCard extends StatelessWidget {
-  const _ConciergeConsultCard({required this.onTap});
+class _StyleSupportCard extends StatelessWidget {
+  const _StyleSupportCard({required this.onTap});
 
   final VoidCallback onTap;
 
@@ -280,7 +279,7 @@ class _ConciergeConsultCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            '✦ BESPOKE CONCIERGE',
+            'SIZE & FIT HELP',
             style: AppTextStyles.semiBold14.copyWith(
               fontSize: 10,
               letterSpacing: 1.6,
@@ -289,14 +288,14 @@ class _ConciergeConsultCard extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            'Looking for a personal fitting?',
+            'Need sizing guidance?',
             style: AppTextStyles.semiBold16.copyWith(
               color: colorScheme.onSurface,
             ),
           ),
           const SizedBox(height: 4),
           Text(
-            'Connect with our atelier stylists for private wardrobe curation.',
+            'Reach out to our support team for quick measurement and fit help.',
             style: AppTextStyles.regular12.copyWith(
               height: 1.45,
               color: secondaryColor,
@@ -306,7 +305,7 @@ class _ConciergeConsultCard extends StatelessWidget {
           GestureDetector(
             onTap: onTap,
             child: Text(
-              'REQUEST CONSULTATION →',
+              'CONTACT SUPPORT →',
               style: AppTextStyles.semiBold14.copyWith(
                 fontSize: 12,
                 letterSpacing: 0.8,

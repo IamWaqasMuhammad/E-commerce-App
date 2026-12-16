@@ -38,10 +38,10 @@ class OnboardingFeatureTabs extends StatelessWidget {
       child: Obx(
         () => Row(
           children: List<Widget>.generate(
-            OnboardingController.atelierHighlights.length,
+            OnboardingController.featureHighlights.length,
             (index) {
               final isSelected = controller.selectedFeatureIndex.value == index;
-              final label = OnboardingController.atelierHighlights[index];
+              final label = OnboardingController.featureHighlights[index];
               return Expanded(
                 child: GestureDetector(
                   onTap: () => controller.selectFeature(index),

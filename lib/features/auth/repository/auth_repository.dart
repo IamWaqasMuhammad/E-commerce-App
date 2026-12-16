@@ -1,6 +1,6 @@
 import 'package:e_commerce_app/core/constants/auth_config.dart';
 import 'package:e_commerce_app/core/models/user_model.dart';
-import 'package:e_commerce_app/core/services/atelier_store_service.dart';
+import 'package:e_commerce_app/core/services/app_store_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -48,7 +48,7 @@ abstract class AuthRepository {
 class SupabaseAuthRepository implements AuthRepository {
   SupabaseAuthRepository(this._store);
 
-  final AtelierStoreService _store;
+  final AppStoreService _store;
 
   SupabaseClient? get _clientOrNull {
     try {
@@ -100,7 +100,7 @@ class SupabaseAuthRepository implements AuthRepository {
       return AuthActionResult(
         success: response.session != null,
         message: response.session != null
-            ? 'Signed in to Aurelia Studio (${email.trim()}).'
+            ? 'Signed in to Zayra (${email.trim()}).'
             : 'Please verify your email before signing in.',
       );
     } on AuthException catch (error) {
@@ -112,7 +112,7 @@ class SupabaseAuthRepository implements AuthRepository {
       return const AuthActionResult(
         success: false,
         message:
-            'Unable to reach Aurelia Studio servers. Check your connection and try again.',
+            'Unable to reach Zayra servers. Check your connection and try again.',
       );
     }
   }
@@ -163,7 +163,7 @@ class SupabaseAuthRepository implements AuthRepository {
         requiresEmailConfirmation: needsConfirmation,
         message: needsConfirmation
             ? 'Account created! Please check $cleanedEmail to confirm your address before signing in.'
-            : 'Welcome to Aurelia Studio, $cleanedName.',
+            : 'Welcome to Zayra, $cleanedName.',
       );
     } on AuthException catch (error) {
       return AuthActionResult(
@@ -368,7 +368,7 @@ class SupabaseAuthRepository implements AuthRepository {
     if (email.contains('@')) {
       return email.split('@').first;
     }
-    return 'Atelier Client';
+    return 'Guest';
   }
 
   Future<void> _tryUpsertProfile({

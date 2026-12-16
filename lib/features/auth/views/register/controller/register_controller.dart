@@ -1,6 +1,6 @@
 import 'package:e_commerce_app/app/routes/app_routes.dart';
 import 'package:e_commerce_app/core/services/storage_service.dart';
-import 'package:e_commerce_app/core/utils/helpers/atelier_feedback.dart';
+import 'package:e_commerce_app/core/utils/helpers/feedback_helper.dart';
 import 'package:e_commerce_app/features/auth/repository/auth_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -139,7 +139,7 @@ class RegisterController extends GetxController {
     if (!(formKey.currentState?.validate() ?? false)) return;
 
     if (!agreeToTerms.value) {
-      AtelierFeedback.showError(
+      FeedbackHelper.showError(
         'Terms Required',
         'Please accept the Terms of Service & Privacy Policy to continue.',
       );
@@ -155,19 +155,19 @@ class RegisterController extends GetxController {
     isLoading.value = false;
 
     if (!result.success) {
-      AtelierFeedback.showError('Sign Up Failed', result.message);
+      FeedbackHelper.showError('Sign Up Failed', result.message);
       return;
     }
 
     await StorageService.to.setOnboardingCompleted(true);
 
     if (result.requiresEmailConfirmation) {
-      AtelierFeedback.showInfo('Confirm Your Email', result.message);
+      FeedbackHelper.showInfo('Confirm Your Email', result.message);
       goToLogin();
       return;
     }
 
-    AtelierFeedback.showSuccess('Membership Created', result.message);
+    FeedbackHelper.showSuccess('Account Created', result.message);
     Get.offAllNamed<void>(AppRoutes.home);
   }
 
@@ -179,16 +179,16 @@ class RegisterController extends GetxController {
     isSocialLoading.value = false;
 
     if (result.isCancelled) {
-      AtelierFeedback.showInfo('Google Sign-Up', result.message);
+      FeedbackHelper.showInfo('Google Sign-Up', result.message);
       return;
     }
     if (!result.success) {
-      AtelierFeedback.showError('Google Sign-Up Failed', result.message);
+      FeedbackHelper.showError('Google Sign-Up Failed', result.message);
       return;
     }
 
     await StorageService.to.setOnboardingCompleted(true);
-    AtelierFeedback.showSuccess('Membership Created', result.message);
+    FeedbackHelper.showSuccess('Account Created', result.message);
     if (_authRepository.hasActiveSession()) {
       Get.offAllNamed<void>(AppRoutes.home);
     }

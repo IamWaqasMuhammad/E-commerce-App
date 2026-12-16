@@ -2,10 +2,10 @@ import 'package:e_commerce_app/core/constants/app_colors.dart';
 import 'package:e_commerce_app/core/constants/app_text_style.dart';
 import 'package:e_commerce_app/core/constants/catalog_constants.dart';
 import 'package:e_commerce_app/core/models/product_model.dart';
-import 'package:e_commerce_app/core/widgets/atelier_app_header.dart';
-import 'package:e_commerce_app/core/widgets/atelier_bottom_nav_bar.dart';
-import 'package:e_commerce_app/core/widgets/atelier_product_card.dart';
-import 'package:e_commerce_app/core/widgets/atelier_state_view.dart';
+import 'package:e_commerce_app/core/widgets/app_header.dart';
+import 'package:e_commerce_app/core/widgets/bottom_nav_bar.dart';
+import 'package:e_commerce_app/core/widgets/product_card.dart';
+import 'package:e_commerce_app/core/widgets/state_view.dart';
 import 'package:e_commerce_app/features/home/controller/home_controller.dart';
 import 'package:e_commerce_app/features/home/widgets/home_editorial_quote.dart';
 import 'package:e_commerce_app/features/home/widgets/home_hero_banner.dart';
@@ -41,10 +41,10 @@ class HomeView extends GetView<HomeController> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const AtelierAppHeader(),
+                const AppHeader(),
                 const SizedBox(height: 18),
                 Text(
-                  'AUTUMN / WINTER 2025 • PARIS STUDIO',
+                  'NEW SEASON',
                   style: AppTextStyles.medium12.copyWith(
                     fontSize: 10,
                     letterSpacing: 1.8,
@@ -89,7 +89,7 @@ class HomeView extends GetView<HomeController> {
         ),
       ),
       bottomNavigationBar: Obx(
-        () => AtelierBottomNavBar(
+        () => BottomNavBar(
           currentIndex: 0,
           cartBadgeCount: controller.cartCount.value,
         ),
@@ -100,9 +100,9 @@ class HomeView extends GetView<HomeController> {
   Widget _buildFeedBody(BuildContext context) {
     switch (controller.viewState.value) {
       case ViewState.loading:
-        return const AtelierLoadingBlock(label: 'CURATING SEASONAL ARCHIVE...');
+        return const LoadingBlock(label: 'LOADING PRODUCTS...');
       case ViewState.error:
-        return AtelierStateCard(
+        return StateCard(
           icon: Icons.cloud_off_rounded,
           title: 'Unable to Load Collection',
           subtitle: controller.errorMessage.value,
@@ -111,10 +111,10 @@ class HomeView extends GetView<HomeController> {
           isError: true,
         );
       case ViewState.empty:
-        return AtelierStateCard(
+        return StateCard(
           icon: Icons.checkroom_outlined,
-          title: 'No Pieces Available',
-          subtitle: 'Check back soon for our upcoming seasonal capsule drop.',
+          title: 'No Products Available',
+          subtitle: 'Check back soon for our upcoming seasonal arrivals.',
           actionLabel: 'REFRESH',
           onAction: controller.retryLoad,
         );
@@ -126,18 +126,18 @@ class HomeView extends GetView<HomeController> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _SectionHeader(
-              eyebrow: 'JUST UNPACKED',
+              eyebrow: 'NEW IN',
               title: 'new_arrivals'.tr,
               actionLabel: 'VIEW ALL ›',
               onAction: controller.openCategories,
             ),
             const SizedBox(height: 12),
             if (arrivals.isEmpty)
-              AtelierStateCard(
+              StateCard(
                 icon: Icons.filter_alt_off_outlined,
-                title: 'No Matches in This Edit',
+                title: 'No Matching Products',
                 subtitle:
-                    'No new arrivals matched the selected filter. Show all pieces instead.',
+                    'No new arrivals matched the selected filter. Show all items instead.',
                 actionLabel: 'SHOW ALL',
                 onAction: controller.resetChipFilter,
               )
@@ -147,7 +147,7 @@ class HomeView extends GetView<HomeController> {
             const HomeEditorialQuote(),
             const SizedBox(height: 22),
             _SectionHeader(
-              eyebrow: 'CURATED DEMAND',
+              eyebrow: 'POPULAR',
               title: 'trending_now'.tr,
               actionLabel: 'EXPLORE ›',
               onAction: controller.openSearch,
@@ -359,7 +359,7 @@ class _ProductGrid extends StatelessWidget {
       itemBuilder: (context, index) {
         final product = products[index];
         return Obx(
-          () => AtelierProductCard(
+          () => ProductCard(
             product: product,
             isWishlisted: controller.isWishlisted(product.id),
             onTap: () => controller.openProductPreview(product),

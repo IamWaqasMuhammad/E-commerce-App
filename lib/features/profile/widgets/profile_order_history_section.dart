@@ -1,7 +1,7 @@
 import 'package:e_commerce_app/core/constants/app_colors.dart';
 import 'package:e_commerce_app/core/constants/app_text_style.dart';
 import 'package:e_commerce_app/core/models/order_model.dart';
-import 'package:e_commerce_app/core/services/atelier_store_service.dart';
+import 'package:e_commerce_app/core/services/app_store_service.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -42,7 +42,7 @@ class ProfileOrderHistorySection extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'ORDER ARCHIVE',
+                  'RECENT ORDERS',
                   style: AppTextStyles.semiBold14.copyWith(
                     fontSize: 10,
                     letterSpacing: 1.8,
@@ -164,7 +164,7 @@ class ProfileOrderHistorySection extends StatelessWidget {
                           children: [
                             Obx(
                               () => Text(
-                                AtelierStoreService.to.formatPrice(order.total),
+                                AppStoreService.to.formatPrice(order.total),
                                 style: AppTextStyles.semiBold16.copyWith(
                                   color: colorScheme.onSurface,
                                 ),

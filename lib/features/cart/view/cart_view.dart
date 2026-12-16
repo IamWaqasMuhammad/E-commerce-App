@@ -2,10 +2,10 @@ import 'package:e_commerce_app/app/routes/app_routes.dart';
 import 'package:e_commerce_app/core/constants/app_colors.dart';
 import 'package:e_commerce_app/core/constants/app_text_style.dart';
 import 'package:e_commerce_app/core/constants/catalog_constants.dart';
-import 'package:e_commerce_app/core/services/atelier_store_service.dart';
-import 'package:e_commerce_app/core/widgets/atelier_app_header.dart';
-import 'package:e_commerce_app/core/widgets/atelier_bottom_nav_bar.dart';
-import 'package:e_commerce_app/core/widgets/atelier_state_view.dart';
+import 'package:e_commerce_app/core/services/app_store_service.dart';
+import 'package:e_commerce_app/core/widgets/app_header.dart';
+import 'package:e_commerce_app/core/widgets/bottom_nav_bar.dart';
+import 'package:e_commerce_app/core/widgets/state_view.dart';
 import 'package:e_commerce_app/features/cart/controller/cart_controller.dart';
 import 'package:e_commerce_app/features/cart/widgets/cart_item_card.dart';
 import 'package:e_commerce_app/features/cart/widgets/cart_summary_card.dart';
@@ -41,7 +41,7 @@ class CartView extends GetView<CartController> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                AtelierAppHeader(
+                AppHeader(
                   showBackButton: true,
                   onBackTap: () => Get.offNamed<void>(AppRoutes.home),
                 ),
@@ -51,7 +51,7 @@ class CartView extends GetView<CartController> {
                   children: [
                     Expanded(
                       child: Text(
-                        'SHOPPING BAG · EDITION 04',
+                        'SHOPPING BAG',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppTextStyles.semiBold14.copyWith(
@@ -107,7 +107,7 @@ class CartView extends GetView<CartController> {
         ),
       ),
       bottomNavigationBar: Obx(
-        () => AtelierBottomNavBar(
+        () => BottomNavBar(
           currentIndex: 3,
           cartBadgeCount: controller.totalQuantity,
         ),
@@ -116,15 +116,15 @@ class CartView extends GetView<CartController> {
   }
 
   Widget _buildBody(BuildContext context) {
-    AtelierStoreService.to.selectedLanguage.value;
+    AppStoreService.to.selectedLanguage.value;
     switch (controller.viewState.value) {
       case ViewState.loading:
-        return const AtelierLoadingBlock(
+        return const LoadingBlock(
           label: 'PREPARING SHOPPING BAG...',
-          style: AtelierLoadingStyle.list,
+          style: LoadingStyle.list,
         );
       case ViewState.error:
-        return AtelierStateCard(
+        return StateCard(
           icon: Icons.cloud_off_rounded,
           title: 'Unable to Load Bag',
           subtitle: 'We could not load your shopping bag right now.',
@@ -133,11 +133,11 @@ class CartView extends GetView<CartController> {
           isError: true,
         );
       case ViewState.empty:
-        return AtelierStateCard(
+        return StateCard(
           icon: Icons.shopping_bag_outlined,
           title: 'cart_empty_title'.tr,
           subtitle:
-              'Explore our seasonal archive to add signature coats, knitwear, and leathergoods.',
+              'Explore our catalog to add shirts, dresses, footwear, and accessories.',
           actionLabel: 'discover_pieces'.tr,
           onAction: controller.exploreCollection,
         );
@@ -220,8 +220,8 @@ class _FreeShippingBanner extends StatelessWidget {
                 Expanded(
                   child: Text(
                     unlocked
-                        ? 'Complimentary express atelier shipping unlocked.'
-                        : 'Add \$${remaining.toStringAsFixed(0)} more for complimentary express shipping.',
+                        ? 'Complimentary express shipping unlocked.'
+                        : 'Add \$${remaining.toStringAsFixed(0)} more for free express shipping.',
                     style: AppTextStyles.medium12.copyWith(
                       color: colorScheme.onSurface,
                     ),

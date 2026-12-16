@@ -38,7 +38,7 @@ class CartSummaryCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'privilege_code'.tr,
+            'promo_code'.tr,
             style: AppTextStyles.semiBold14.copyWith(
               fontSize: 10,
               letterSpacing: 1.6,
@@ -57,7 +57,7 @@ class CartSummaryCard extends StatelessWidget {
                     color: colorScheme.onSurface,
                   ),
                   decoration: InputDecoration(
-                    hintText: 'Try AURELIA10 or ATELIER20',
+                    hintText: 'Try ZAYRA10 or STYLE20',
                     fillColor: theme.scaffoldBackgroundColor,
                     contentPadding: const EdgeInsets.symmetric(
                       horizontal: 14,

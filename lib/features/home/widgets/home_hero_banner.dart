@@ -74,7 +74,7 @@ class HomeHeroBanner extends StatelessWidget {
                         ),
                         const SizedBox(width: 6),
                         Text(
-                          'CAPSULE 01',
+                          'SEASONAL DROP',
                           style: AppTextStyles.semiBold14.copyWith(
                             fontSize: 9,
                             letterSpacing: 1.4,
@@ -86,7 +86,7 @@ class HomeHeroBanner extends StatelessWidget {
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    'THE WINTER EDIT',
+                    'NEW COLLECTION',
                     style: AppTextStyles.bold24.copyWith(
                       color: onBannerText,
                       letterSpacing: 0.6,

@@ -37,12 +37,12 @@ class RegisterView extends GetView<RegisterController> {
               children: [
                 AuthTopBar(
                   onBack: controller.goToLogin,
-                  centerLabel: 'AURELIA • ATELIER',
+                  centerLabel: 'ZAYRA',
                   trailingText: '04/04',
                 ),
                 const SizedBox(height: 22),
                 Text(
-                  'MEMBERSHIP CONCIERGE',
+                  'CREATE ACCOUNT',
                   style: AppTextStyles.semiBold14.copyWith(
                     fontSize: 11,
                     letterSpacing: 2.0,
@@ -58,7 +58,7 @@ class RegisterView extends GetView<RegisterController> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Join Aurelia Studio for bespoke recommendations, seasonal archives, and private salon access.',
+                  'Join Zayra to save favorites, manage orders, and enjoy fast checkout.',
                   style: AppTextStyles.regular14.copyWith(
                     height: 1.5,
                     color: secondaryTextColor,
@@ -67,7 +67,7 @@ class RegisterView extends GetView<RegisterController> {
                 const SizedBox(height: 22),
                 AuthLabeledField(
                   label: 'FULL NAME',
-                  hintText: 'Elena Rostova',
+                  hintText: 'Amina Khan',
                   controller: controller.fullNameController,
                   focusNode: controller.fullNameFocusNode,
                   nextFocusNode: controller.emailFocusNode,
@@ -78,7 +78,7 @@ class RegisterView extends GetView<RegisterController> {
                 const SizedBox(height: 16),
                 AuthLabeledField(
                   label: 'EMAIL ADDRESS',
-                  hintText: 'elena.rostova@fashion.com',
+                  hintText: 'name@example.com',
                   controller: controller.emailController,
                   focusNode: controller.emailFocusNode,
                   nextFocusNode: controller.passwordFocusNode,
@@ -166,7 +166,7 @@ class RegisterView extends GetView<RegisterController> {
                         const SizedBox(width: 10),
                         Expanded(
                           child: Text(
-                            'I agree to the Terms of Service & Privacy Policy, including atelier drop communications.',
+                            'I agree to the Terms of Service & Privacy Policy, including new arrival notifications.',
                             style: AppTextStyles.regular12.copyWith(
                               height: 1.45,
                               color: secondaryTextColor,
@@ -227,16 +227,16 @@ class RegisterView extends GetView<RegisterController> {
                 const SizedBox(height: 20),
                 const AuthNoteCard(
                   icon: Icons.verified_outlined,
-                  title: 'THE ROW • LEMAIRE • TOTÊME',
+                  title: 'ZAYRA APPAREL & ACCESSORIES',
                   subtitle:
-                      'Guaranteed private access to rare capsule archives',
+                      'Everyday essentials, seasonal drops, and order tracking',
                 ),
                 const SizedBox(height: 22),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      'Already a member? ',
+                      'Already have an account? ',
                       style: AppTextStyles.regular14.copyWith(
                         color: secondaryTextColor,
                       ),

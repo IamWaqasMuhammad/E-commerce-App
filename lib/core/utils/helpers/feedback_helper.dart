@@ -3,8 +3,8 @@ import 'package:e_commerce_app/core/constants/app_text_style.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-/// Shared theme-aware snackbars and editorial dialogs for Aurelia Studio.
-abstract final class AtelierFeedback {
+/// Shared theme-aware snackbars and confirmation dialogs for Zayra.
+abstract final class FeedbackHelper {
   static void showSuccess(String title, String message) {
     _show(
       title: title,

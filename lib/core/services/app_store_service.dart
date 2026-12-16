@@ -3,16 +3,17 @@ import 'package:e_commerce_app/core/models/cart_item_model.dart';
 import 'package:e_commerce_app/core/models/order_model.dart';
 import 'package:e_commerce_app/core/models/product_model.dart';
 import 'package:e_commerce_app/core/models/user_model.dart';
+import 'package:e_commerce_app/core/services/storage_service.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 /// Shared reactive storefront state synchronized across Home, Wishlist, Cart, Profile, and Settings.
-class AtelierStoreService extends GetxService {
-  static AtelierStoreService get to {
-    if (Get.isRegistered<AtelierStoreService>()) {
-      return Get.find<AtelierStoreService>();
+class AppStoreService extends GetxService {
+  static AppStoreService get to {
+    if (Get.isRegistered<AppStoreService>()) {
+      return Get.find<AppStoreService>();
     }
-    return Get.put<AtelierStoreService>(AtelierStoreService(), permanent: true);
+    return Get.put<AppStoreService>(AppStoreService(), permanent: true);
   }
 
   final RxList<ProductModel> wishlistItems = <ProductModel>[].obs;
@@ -21,11 +22,10 @@ class AtelierStoreService extends GetxService {
 
   final Rx<UserModel> userProfile = const UserModel(
     id: '',
-    name: 'Atelier Client',
+    name: 'Guest',
     email: '',
     phone: '',
     location: '',
-    memberTier: 'ATELIER MEMBER',
     authProvider: 'email',
   ).obs;
 
@@ -41,6 +41,18 @@ class AtelierStoreService extends GetxService {
   final RxString selectedLanguage = 'English'.obs;
   final RxString appliedPromoCode = ''.obs;
   final RxDouble promoDiscountRate = 0.0.obs;
+
+  Future<void> loadSavedPreferences(StorageService storage) async {
+    themeMode.value = await storage.getThemeMode();
+    final savedLanguage = await storage.getSelectedLanguage();
+    if (savedLanguage != null && savedLanguage.isNotEmpty) {
+      selectedLanguage.value = savedLanguage;
+    }
+    final savedCurrency = await storage.getSelectedCurrency();
+    if (savedCurrency != null && savedCurrency.isNotEmpty) {
+      selectedCurrency.value = savedCurrency;
+    }
+  }
 
   String get firstName {
     final trimmed = userProfile.value.name.trim();
@@ -91,7 +103,7 @@ class AtelierStoreService extends GetxService {
     int quantity = 1,
   }) {
     final resolvedSize =
-        size ?? (product.sizes.isNotEmpty ? product.sizes.first : 'One Size');
+        size ?? (product.sizes.isNotEmpty ? product.sizes.first : 'M');
     final resolvedColor = color ?? _extractColorLabel(product);
 
     final index = cartItems.indexWhere(
@@ -176,7 +188,7 @@ class AtelierStoreService extends GetxService {
         ? shippingAddress.trim()
         : userProfile.value.location;
     final newOrder = OrderModel(
-      id: 'AUR-${DateTime.now().year}-$orderNumber',
+      id: 'ZAY-${DateTime.now().year}-$orderNumber',
       dateLabel: 'Just now',
       status: 'Processing',
       total: total,
@@ -201,19 +213,26 @@ class AtelierStoreService extends GetxService {
   }
 
   void setThemeMode(ThemeMode mode) {
-    if (themeMode.value == mode) return;
-    themeMode.value = mode;
-    Get.changeThemeMode(mode);
+    if (themeMode.value != mode) {
+      themeMode.value = mode;
+      Get.changeThemeMode(mode);
+    }
+    StorageService.to.setThemeMode(mode);
   }
 
   void setLanguage(String language) {
     final targetLocale = AppTranslations.localeForLanguage(language);
-    if (selectedLanguage.value == language && Get.locale == targetLocale) {
-      return;
+    if (selectedLanguage.value != language || Get.locale != targetLocale) {
+      selectedLanguage.value = language;
+      Get.locale = targetLocale;
+      Get.appUpdate();
     }
-    selectedLanguage.value = language;
-    Get.locale = targetLocale;
-    Get.appUpdate();
+    StorageService.to.setSelectedLanguage(language);
+  }
+
+  void setCurrency(String currency) {
+    selectedCurrency.value = currency;
+    StorageService.to.setSelectedCurrency(currency);
   }
 
   void resetSettingsToDefaults() {
@@ -223,7 +242,7 @@ class AtelierStoreService extends GetxService {
     privateSalesAlerts.value = true;
     editorialNewsletter.value = false;
     biometricLock.value = false;
-    selectedCurrency.value = 'USD (\$)';
+    setCurrency('USD (\$)');
     setLanguage('English');
   }
 
@@ -240,6 +259,6 @@ class AtelierStoreService extends GetxService {
     if (product.subtitle.contains('·')) {
       return product.subtitle.split('·').first.trim();
     }
-    return 'Atelier Signature';
+    return 'Default';
   }
 }

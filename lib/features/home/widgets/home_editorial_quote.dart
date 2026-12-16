@@ -39,7 +39,7 @@ class HomeEditorialQuote extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text(
-            'ATELIER AURELIA • CRAFT NO. 12',
+            'ZAYRA',
             textAlign: TextAlign.center,
             style: AppTextStyles.medium12.copyWith(
               fontSize: 10,
@@ -93,14 +93,14 @@ class HomeFittingServiceCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Bespoke Fitting Services',
+                      'Size & Fit Guidance',
                       style: AppTextStyles.semiBold14.copyWith(
                         color: theme.colorScheme.onSurface,
                       ),
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Book a private virtual studio consultation with our head stylist.',
+                      'Get quick sizing and fit help for any item in our catalog.',
                       style: AppTextStyles.regular12.copyWith(
                         height: 1.4,
                         color: secondaryColor,

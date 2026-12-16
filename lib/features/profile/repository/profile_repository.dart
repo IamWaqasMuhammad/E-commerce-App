@@ -1,13 +1,13 @@
 import 'package:e_commerce_app/core/models/order_model.dart';
 import 'package:e_commerce_app/core/models/user_model.dart';
-import 'package:e_commerce_app/core/services/atelier_store_service.dart';
+import 'package:e_commerce_app/core/services/app_store_service.dart';
 import 'package:e_commerce_app/features/auth/repository/auth_repository.dart';
 
 /// Encapsulates profile retrieval, edits, order history, and Supabase/Google sign-out.
 class ProfileRepository {
   ProfileRepository(this._store, this._authRepository);
 
-  final AtelierStoreService _store;
+  final AppStoreService _store;
   final AuthRepository _authRepository;
 
   Future<UserModel> fetchProfile() async {

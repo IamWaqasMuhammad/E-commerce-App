@@ -1,14 +1,14 @@
 import 'package:e_commerce_app/core/constants/app_colors.dart';
 import 'package:e_commerce_app/core/constants/app_text_style.dart';
-import 'package:e_commerce_app/core/widgets/atelier_shimmer.dart';
+import 'package:e_commerce_app/core/widgets/shimmer_loader.dart';
 import 'package:flutter/material.dart';
 
-/// Skeleton layout variants for [AtelierLoadingBlock].
-enum AtelierLoadingStyle { grid, list, detail }
+/// Skeleton layout variants for [LoadingBlock].
+enum LoadingStyle { grid, list, detail }
 
 /// Shared Loading, Empty, and Error states for data-fetching screens.
-class AtelierStateCard extends StatelessWidget {
-  const AtelierStateCard({
+class StateCard extends StatelessWidget {
+  const StateCard({
     super.key,
     required this.icon,
     required this.title,
@@ -117,16 +117,16 @@ class AtelierStateCard extends StatelessWidget {
   }
 }
 
-/// Editorial shimmer skeleton block used while UI state transitions to loaded data.
-class AtelierLoadingBlock extends StatelessWidget {
-  const AtelierLoadingBlock({
+/// Shimmer skeleton block shown while data loads.
+class LoadingBlock extends StatelessWidget {
+  const LoadingBlock({
     super.key,
-    this.label = 'CURATING ATELIER PIECES...',
-    this.style = AtelierLoadingStyle.grid,
+    this.label = 'LOADING PRODUCTS...',
+    this.style = LoadingStyle.grid,
   });
 
   final String label;
-  final AtelierLoadingStyle style;
+  final LoadingStyle style;
 
   @override
   Widget build(BuildContext context) {
@@ -183,7 +183,7 @@ class AtelierLoadingBlock extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 18),
-          AtelierShimmer(child: _buildSkeleton()),
+          ShimmerLoader(child: _buildSkeleton()),
         ],
       ),
     );
@@ -191,7 +191,7 @@ class AtelierLoadingBlock extends StatelessWidget {
 
   Widget _buildSkeleton() {
     switch (style) {
-      case AtelierLoadingStyle.grid:
+      case LoadingStyle.grid:
         return GridView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
@@ -205,15 +205,15 @@ class AtelierLoadingBlock extends StatelessWidget {
           itemBuilder: (_, _) => const Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(child: AtelierShimmerBox(height: 150, borderRadius: 14)),
+              Expanded(child: ShimmerBox(height: 150, borderRadius: 14)),
               SizedBox(height: 8),
-              AtelierShimmerBox(width: 120, height: 14, borderRadius: 6),
+              ShimmerBox(width: 120, height: 14, borderRadius: 6),
               SizedBox(height: 6),
-              AtelierShimmerBox(width: 72, height: 12, borderRadius: 6),
+              ShimmerBox(width: 72, height: 12, borderRadius: 6),
             ],
           ),
         );
-      case AtelierLoadingStyle.list:
+      case LoadingStyle.list:
         return Column(
           children: List<Widget>.generate(
             3,
@@ -222,31 +222,19 @@ class AtelierLoadingBlock extends StatelessWidget {
               child: const Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  AtelierShimmerBox(width: 88, height: 112, borderRadius: 14),
+                  ShimmerBox(width: 88, height: 112, borderRadius: 14),
                   SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        AtelierShimmerBox(
-                          width: 90,
-                          height: 12,
-                          borderRadius: 6,
-                        ),
+                        ShimmerBox(width: 90, height: 12, borderRadius: 6),
                         SizedBox(height: 8),
-                        AtelierShimmerBox(height: 16, borderRadius: 6),
+                        ShimmerBox(height: 16, borderRadius: 6),
                         SizedBox(height: 8),
-                        AtelierShimmerBox(
-                          width: 140,
-                          height: 12,
-                          borderRadius: 6,
-                        ),
+                        ShimmerBox(width: 140, height: 12, borderRadius: 6),
                         SizedBox(height: 16),
-                        AtelierShimmerBox(
-                          width: 110,
-                          height: 30,
-                          borderRadius: 10,
-                        ),
+                        ShimmerBox(width: 110, height: 30, borderRadius: 10),
                       ],
                     ),
                   ),
@@ -255,17 +243,17 @@ class AtelierLoadingBlock extends StatelessWidget {
             ),
           ),
         );
-      case AtelierLoadingStyle.detail:
+      case LoadingStyle.detail:
         return const Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            AtelierShimmerBox(height: 260, borderRadius: 20),
+            ShimmerBox(height: 260, borderRadius: 20),
             SizedBox(height: 18),
-            AtelierShimmerBox(width: 120, height: 12, borderRadius: 6),
+            ShimmerBox(width: 120, height: 12, borderRadius: 6),
             SizedBox(height: 10),
-            AtelierShimmerBox(width: 240, height: 22, borderRadius: 8),
+            ShimmerBox(width: 240, height: 22, borderRadius: 8),
             SizedBox(height: 16),
-            AtelierShimmerBox(height: 120, borderRadius: 16),
+            ShimmerBox(height: 120, borderRadius: 16),
           ],
         );
     }

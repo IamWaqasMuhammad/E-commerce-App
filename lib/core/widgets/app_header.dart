@@ -1,12 +1,13 @@
 import 'package:e_commerce_app/app/routes/app_routes.dart';
 import 'package:e_commerce_app/core/constants/app_colors.dart';
 import 'package:e_commerce_app/core/constants/app_text_style.dart';
+import 'package:e_commerce_app/core/services/app_store_service.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-/// Shared top app bar matching the Aurelia Studio editorial header.
-class AtelierAppHeader extends StatelessWidget {
-  const AtelierAppHeader({
+/// Shared top app bar matching the Zayra header layout.
+class AppHeader extends StatelessWidget {
+  const AppHeader({
     super.key,
     this.showBackButton = false,
     this.onBackTap,
@@ -44,30 +45,17 @@ class AtelierAppHeader extends StatelessWidget {
               onBackTap ??
               (showBackButton
                   ? () => Get.back<void>()
-                  : () => Get.changeThemeMode(
+                  : () => AppStoreService.to.setThemeMode(
                       isDark ? ThemeMode.light : ThemeMode.dark,
                     )),
         ),
-        Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              'AURELIA',
-              style: AppTextStyles.semiBold14.copyWith(
-                fontSize: 12,
-                letterSpacing: 2.2,
-                color: iconColor,
-              ),
-            ),
-            Text(
-              'STUDIO',
-              style: AppTextStyles.medium12.copyWith(
-                fontSize: 10,
-                letterSpacing: 2.4,
-                color: theme.colorScheme.primary,
-              ),
-            ),
-          ],
+        Text(
+          'ZAYRA',
+          style: AppTextStyles.semiBold14.copyWith(
+            fontSize: 14,
+            letterSpacing: 3.0,
+            color: iconColor,
+          ),
         ),
         _HeaderCircleButton(
           icon: trailingIcon,

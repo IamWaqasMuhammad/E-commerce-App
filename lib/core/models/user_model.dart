@@ -1,4 +1,4 @@
-/// Represents an authenticated or local Aurelia Studio customer profile.
+/// Represents an authenticated or local Zayra customer profile.
 class UserModel {
   const UserModel({
     required this.id,
@@ -6,7 +6,7 @@ class UserModel {
     required this.email,
     this.phone = '',
     this.location = '',
-    this.memberTier = 'ATELIER MEMBER',
+    this.memberTier = '',
     this.authProvider = 'email',
   });
 
@@ -24,7 +24,7 @@ class UserModel {
         .split(RegExp(r'\s+'))
         .where((part) => part.isNotEmpty)
         .toList();
-    if (parts.isEmpty) return 'AU';
+    if (parts.isEmpty) return 'Z';
     if (parts.length == 1) return parts.first[0].toUpperCase();
     return '${parts.first[0]}${parts.last[0]}'.toUpperCase();
   }
@@ -56,7 +56,7 @@ class UserModel {
       email: json['email'] as String? ?? '',
       phone: json['phone'] as String? ?? '',
       location: json['location'] as String? ?? '',
-      memberTier: json['memberTier'] as String? ?? 'ATELIER MEMBER',
+      memberTier: json['memberTier'] as String? ?? '',
       authProvider: json['auth_provider'] as String? ?? 'email',
     );
   }

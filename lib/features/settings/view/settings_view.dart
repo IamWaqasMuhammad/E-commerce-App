@@ -1,8 +1,8 @@
 import 'package:e_commerce_app/core/constants/app_colors.dart';
 import 'package:e_commerce_app/core/constants/app_text_style.dart';
 import 'package:e_commerce_app/core/constants/catalog_constants.dart';
-import 'package:e_commerce_app/core/widgets/atelier_app_header.dart';
-import 'package:e_commerce_app/core/widgets/atelier_state_view.dart';
+import 'package:e_commerce_app/core/widgets/app_header.dart';
+import 'package:e_commerce_app/core/widgets/state_view.dart';
 import 'package:e_commerce_app/features/settings/controller/settings_controller.dart';
 import 'package:e_commerce_app/features/settings/widgets/settings_section_card.dart';
 import 'package:e_commerce_app/features/settings/widgets/settings_theme_selector.dart';
@@ -29,7 +29,7 @@ class SettingsView extends GetView<SettingsController> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              AtelierAppHeader(
+              AppHeader(
                 showBackButton: true,
                 trailingIcon: Icons.person_outline_rounded,
                 onTrailingTap: () => Get.back<void>(),
@@ -87,12 +87,12 @@ class SettingsView extends GetView<SettingsController> {
 
     switch (controller.viewState.value) {
       case ViewState.loading:
-        return const AtelierLoadingBlock(
+        return const LoadingBlock(
           label: 'LOADING PREFERENCES...',
-          style: AtelierLoadingStyle.list,
+          style: LoadingStyle.list,
         );
       case ViewState.error:
-        return AtelierStateCard(
+        return StateCard(
           icon: Icons.cloud_off_rounded,
           title: 'Unable to Load Settings',
           subtitle: 'Could not read your preferences right now.',
@@ -101,10 +101,10 @@ class SettingsView extends GetView<SettingsController> {
           isError: true,
         );
       case ViewState.empty:
-        return AtelierStateCard(
+        return StateCard(
           icon: Icons.tune_rounded,
           title: 'No Preferences Configured',
-          subtitle: 'Restore default Aurelia Studio preferences.',
+          subtitle: 'Restore default preferences.',
           actionLabel: 'RESTORE DEFAULTS',
           onAction: controller.resetToDefaults,
         );
@@ -166,13 +166,13 @@ class SettingsView extends GetView<SettingsController> {
                     value: controller.privateSalesAlerts.value,
                     onChanged: controller.togglePrivateSales,
                     title: Text(
-                      'private_archive_access'.tr,
+                      'private_sales_access'.tr,
                       style: AppTextStyles.medium14.copyWith(
                         color: colorScheme.onSurface,
                       ),
                     ),
                     subtitle: Text(
-                      'private_archive_sub'.tr,
+                      'private_sales_sub'.tr,
                       style: AppTextStyles.regular12,
                     ),
                     activeThumbColor: colorScheme.primary,
@@ -183,13 +183,13 @@ class SettingsView extends GetView<SettingsController> {
                     value: controller.editorialNewsletter.value,
                     onChanged: controller.toggleNewsletter,
                     title: Text(
-                      'editorial_journal'.tr,
+                      'style_updates'.tr,
                       style: AppTextStyles.medium14.copyWith(
                         color: colorScheme.onSurface,
                       ),
                     ),
                     subtitle: Text(
-                      'editorial_journal_sub'.tr,
+                      'style_updates_sub'.tr,
                       style: AppTextStyles.regular12,
                     ),
                     activeThumbColor: colorScheme.primary,
@@ -346,7 +346,7 @@ class SettingsView extends GetView<SettingsController> {
                     color: colorScheme.onSurface,
                   ),
                   title: Text(
-                    'studio_version'.tr,
+                    'app_version'.tr,
                     style: AppTextStyles.medium14.copyWith(
                       color: colorScheme.onSurface,
                     ),

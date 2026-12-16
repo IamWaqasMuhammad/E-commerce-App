@@ -1,8 +1,8 @@
 import 'package:e_commerce_app/core/constants/app_colors.dart';
 import 'package:e_commerce_app/core/constants/app_text_style.dart';
 import 'package:e_commerce_app/core/models/product_model.dart';
-import 'package:e_commerce_app/core/services/atelier_store_service.dart';
-import 'package:e_commerce_app/core/widgets/atelier_product_image.dart';
+import 'package:e_commerce_app/core/services/app_store_service.dart';
+import 'package:e_commerce_app/core/widgets/product_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -34,7 +34,7 @@ class WishlistItemCard extends StatelessWidget {
         ? AppColors.darkTextSecondary
         : AppColors.lightTextSecondary;
     final stockColor = isDark ? AppColors.successDark : AppColors.successLight;
-    final store = AtelierStoreService.to;
+    final store = AppStoreService.to;
 
     return Material(
       color: surfaceColor,
@@ -55,7 +55,7 @@ class WishlistItemCard extends StatelessWidget {
                 child: SizedBox(
                   width: 88,
                   height: 116,
-                  child: AtelierProductImage(
+                  child: ProductImage(
                     imageUrl: product.imageUrl,
                     placeholderIconSize: 28,
                   ),

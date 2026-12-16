@@ -1,8 +1,9 @@
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Persists onboarding completion, remembered login email, and app preferences.
+/// Persists onboarding completion, remembered login email, theme, and app preferences.
 class StorageService extends GetxService {
   StorageService({this.useMemoryOnly = false});
 
@@ -17,6 +18,9 @@ class StorageService extends GetxService {
   static const String _keyOnboardingCompleted = 'onboarding_completed';
   static const String _keyRememberMe = 'remember_me';
   static const String _keySavedEmail = 'saved_email';
+  static const String _keyThemeMode = 'theme_mode';
+  static const String _keyLanguage = 'selected_language';
+  static const String _keyCurrency = 'selected_currency';
 
   final Map<String, Object> _memoryFallback = <String, Object>{};
   SharedPreferences? _prefs;
@@ -80,5 +84,56 @@ class StorageService extends GetxService {
       _memoryFallback.remove(_keySavedEmail);
       await prefs?.remove(_keySavedEmail);
     }
+  }
+
+  Future<ThemeMode> getThemeMode() async {
+    final prefs = await _getPrefs();
+    final raw = prefs != null
+        ? prefs.getString(_keyThemeMode)
+        : _memoryFallback[_keyThemeMode] as String?;
+    return switch (raw) {
+      'light' => ThemeMode.light,
+      'dark' => ThemeMode.dark,
+      _ => ThemeMode.system,
+    };
+  }
+
+  Future<void> setThemeMode(ThemeMode mode) async {
+    final value = switch (mode) {
+      ThemeMode.light => 'light',
+      ThemeMode.dark => 'dark',
+      ThemeMode.system => 'system',
+    };
+    _memoryFallback[_keyThemeMode] = value;
+    final prefs = await _getPrefs();
+    await prefs?.setString(_keyThemeMode, value);
+  }
+
+  Future<String?> getSelectedLanguage() async {
+    final prefs = await _getPrefs();
+    if (prefs != null) {
+      return prefs.getString(_keyLanguage);
+    }
+    return _memoryFallback[_keyLanguage] as String?;
+  }
+
+  Future<void> setSelectedLanguage(String language) async {
+    _memoryFallback[_keyLanguage] = language;
+    final prefs = await _getPrefs();
+    await prefs?.setString(_keyLanguage, language);
+  }
+
+  Future<String?> getSelectedCurrency() async {
+    final prefs = await _getPrefs();
+    if (prefs != null) {
+      return prefs.getString(_keyCurrency);
+    }
+    return _memoryFallback[_keyCurrency] as String?;
+  }
+
+  Future<void> setSelectedCurrency(String currency) async {
+    _memoryFallback[_keyCurrency] = currency;
+    final prefs = await _getPrefs();
+    await prefs?.setString(_keyCurrency, currency);
   }
 }

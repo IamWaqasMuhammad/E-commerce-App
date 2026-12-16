@@ -55,8 +55,8 @@ class CheckoutPaymentCard extends StatelessWidget {
               children: [
                 _SelectableOptionTile(
                   icon: Icons.local_shipping_outlined,
-                  title: 'Standard Atelier Courier',
-                  subtitle: '3–5 business days · Complimentary over \$350',
+                  title: 'Standard Delivery',
+                  subtitle: '3–5 business days · Free over \$350',
                   selected: method == 'standard',
                   borderColor: borderColor,
                   secondaryColor: secondaryColor,
@@ -66,7 +66,7 @@ class CheckoutPaymentCard extends StatelessWidget {
                 _SelectableOptionTile(
                   icon: Icons.bolt_rounded,
                   title: 'Express Priority Courier (+\$18)',
-                  subtitle: '1–2 business days · Signature garment wrap',
+                  subtitle: '1–2 business days · Priority dispatch',
                   selected: method == 'express',
                   borderColor: borderColor,
                   secondaryColor: secondaryColor,
@@ -90,7 +90,7 @@ class CheckoutPaymentCard extends StatelessWidget {
                 _SelectableOptionTile(
                   icon: Icons.payments_outlined,
                   title: 'Cash on Delivery',
-                  subtitle: 'Pay in cash when your atelier parcel arrives',
+                  subtitle: 'Pay in cash when your parcel arrives',
                   selected: payment == 'Cash on Delivery',
                   borderColor: borderColor,
                   secondaryColor: secondaryColor,
