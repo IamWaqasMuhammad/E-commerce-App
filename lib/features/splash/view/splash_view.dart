@@ -54,19 +54,25 @@ class SplashView extends GetView<SplashController> {
                   _TopEditionHeader(secondaryTextColor: secondaryTextColor),
                   const Spacer(),
                   Container(
-                    width: 68,
-                    height: 68,
+                    width: 96,
+                    height: 96,
                     decoration: BoxDecoration(
                       color: surfaceColor,
-                      shape: BoxShape.circle,
+                      borderRadius: BorderRadius.circular(24),
                       border: Border.all(color: borderColor, width: 1.2),
+                      boxShadow: [
+                        BoxShadow(
+                          color: colorScheme.primary.withValues(alpha: 0.18),
+                          blurRadius: 24,
+                          offset: const Offset(0, 10),
+                        ),
+                      ],
                     ),
                     alignment: Alignment.center,
-                    child: Text(
-                      'Z',
-                      style: AppTextStyles.bold24.copyWith(
-                        color: colorScheme.primary,
-                      ),
+                    clipBehavior: Clip.antiAlias,
+                    child: Image.asset(
+                      'assets/images/zayra_app_icon.png',
+                      fit: BoxFit.cover,
                     ),
                   ),
                   const SizedBox(height: 20),
