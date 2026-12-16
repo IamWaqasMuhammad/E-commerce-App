@@ -1,7 +1,6 @@
 import 'package:e_commerce_app/core/constants/app_colors.dart';
 import 'package:e_commerce_app/core/constants/app_text_style.dart';
-import 'package:material_ui/material_ui.dart';
-
+import 'package:flutter/material.dart';
 
 class AppLightTheme {
   AppLightTheme._();
@@ -96,6 +95,14 @@ class AppLightTheme {
       dividerTheme: const DividerThemeData(
         color: AppColors.lightBorder,
         thickness: 1,
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: AppColors.lightBackground,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: const BorderSide(color: AppColors.lightBorder),
+        ),
       ),
       textTheme: _buildLightTextTheme(),
     );

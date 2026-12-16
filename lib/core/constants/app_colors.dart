@@ -4,11 +4,11 @@ class AppColors {
   AppColors._();
 
   // Brand Colors (#8E6CEF Primary)
-  static const Color primary = Color(0xFF8E6CEF);
-  static const Color primaryLight = Color(0xFFEFEAFD);
-  static const Color primaryDark = Color(0xFF6F4CE0);
+  static const Color primary = Color(0xFF8B5E3C);
+  static const Color primaryDark = Color(0xFF5C3D2E);
+  static const Color primaryLight = Color(0xFFB9825B);
   static const Color darkPrimaryContainer = Color(0xFF2A223D);
-  static const Color darkPrimaryAccent = Color(0xFFA78BFA);
+  static const Color darkPrimaryAccent = Color(0xFFB9825F);
 
   // Light Theme Colors
   static const Color lightBackground = Color(0xFFFFFFFF);

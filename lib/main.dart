@@ -1,14 +1,45 @@
-
-import 'package:material_ui/material_ui.dart';
+import 'package:e_commerce_app/core/constants/env_config.dart';
+import 'package:e_commerce_app/core/localization/app_translations.dart';
+import 'package:e_commerce_app/core/services/atelier_store_service.dart';
+import 'package:e_commerce_app/core/services/storage_service.dart';
+import 'package:e_commerce_app/core/utils/theme/app_dark_theme.dart';
+import 'package:e_commerce_app/core/utils/theme/app_light_theme.dart';
+import 'package:e_commerce_app/features/auth/repository/auth_repository.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
+import 'app/routes/app_pages.dart';
+import 'app/routes/app_routes.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // Initialize Supabase
+  await dotenv.load(fileName: '.env');
+
   await Supabase.initialize(
-    url: 'https://akktidjxmolsjghhuljy.supabase.co',
-    anonKey: 'sb_publishable_1IJLB_21p2nxjXGK7oFwmg_BOsoFgM_',
+    url: EnvConfig.supabaseUrl,
+    publishableKey: EnvConfig.supabasePublishableKey,
   );
+
+  final store = AtelierStoreService.to;
+  final storage = StorageService.to;
+  final authRepo = Get.put<AuthRepository>(
+    SupabaseAuthRepository(store),
+    permanent: true,
+  );
+
+  Supabase.instance.client.auth.onAuthStateChange.listen((data) async {
+    if (data.event == AuthChangeEvent.signedIn && data.session != null) {
+      authRepo.syncActiveUserToStore();
+      await storage.setOnboardingCompleted(true);
+      if (Get.currentRoute == AppRoutes.login ||
+          Get.currentRoute == AppRoutes.register ||
+          Get.currentRoute == AppRoutes.onboarding) {
+        Get.offAllNamed<void>(AppRoutes.home);
+      }
+    }
+  });
 
   runApp(const MyApp());
 }
@@ -17,30 +48,16 @@ class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'E Commerce App',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.brown,
-        ),
-      ),
-      home: const HomeScreen(),
-    );
-  }
-}
-
-class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: Text('Supabase Connected Successfully!'),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => GetMaterialApp(
+    title: 'Aurelia Studio',
+    debugShowCheckedModeBanner: false,
+    translations: AppTranslations(),
+    locale: AppTranslations.englishLocale,
+    fallbackLocale: AppTranslations.englishLocale,
+    theme: AppLightTheme.theme,
+    darkTheme: AppDarkTheme.theme,
+    themeMode: ThemeMode.system,
+    initialRoute: AppRoutes.splash,
+    getPages: AppPages.pages,
+  );
 }
