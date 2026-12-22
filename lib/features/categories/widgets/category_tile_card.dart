@@ -1,7 +1,7 @@
 import 'package:e_commerce_app/core/constants/app_colors.dart';
 import 'package:e_commerce_app/core/constants/app_text_style.dart';
 import 'package:e_commerce_app/core/constants/catalog_constants.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Editorial department tile card matching HTML CategoryTile (`01 · EDITION`).
 class CategoryTileCard extends StatelessWidget {

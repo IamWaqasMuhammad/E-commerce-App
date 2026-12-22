@@ -1,18 +1,25 @@
+import 'package:e_commerce_app/features/wishlists/repository/wishlist_repository.dart';
 import 'package:e_commerce_app/app/routes/app_routes.dart';
 import 'package:e_commerce_app/core/constants/app_text_style.dart';
 import 'package:e_commerce_app/core/constants/catalog_constants.dart';
 import 'package:e_commerce_app/core/models/product_model.dart';
 import 'package:e_commerce_app/core/services/app_store_service.dart';
 import 'package:e_commerce_app/core/utils/helpers/feedback_helper.dart';
+import 'package:e_commerce_app/features/cart/repository/cart_repository.dart';
 import 'package:e_commerce_app/features/product_details/repository/product_details_repository.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 /// Manages garment variant selection, gallery pagination, wishlist sync, and bag actions.
 class ProductDetailsController extends GetxController {
-  ProductDetailsController(this._repository, this._store);
+  ProductDetailsController(
+    this._repository,
+    this._wishlistRepository,
+    this._store,
+  );
 
   final ProductDetailsRepository _repository;
+  final WishlistRepository _wishlistRepository;
   final AppStoreService _store;
 
   final PageController galleryController = PageController();
@@ -30,6 +37,8 @@ class ProductDetailsController extends GetxController {
 
   int get cartBadgeCount => _store.cartTotalQuantity;
   String formatPrice(double amount) => _store.formatPrice(amount);
+  String get freeShippingThresholdLabel =>
+      formatPrice(CartRepository.freeShippingThreshold);
 
   bool isProductWishlisted(int productId) => _store.isWishlisted(productId);
 
@@ -94,10 +103,19 @@ class ProductDetailsController extends GetxController {
     }
   }
 
-  void toggleWishlist([ProductModel? target]) {
+  Future<void> toggleWishlist([ProductModel? target]) async {
     final item = target ?? product.value;
     if (item == null) return;
-    final added = _store.toggleWishlist(item);
+    final bool added;
+    try {
+      added = await _wishlistRepository.toggle(item);
+    } catch (_) {
+      FeedbackHelper.showError(
+        'Wishlist Unavailable',
+        'Could not save your change. Please try again.',
+      );
+      return;
+    }
     FeedbackHelper.showInfo(
       added ? 'Saved to Wishlist' : 'Removed from Wishlist',
       added

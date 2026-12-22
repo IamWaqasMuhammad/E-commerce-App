@@ -1,3 +1,4 @@
+import 'package:e_commerce_app/features/wishlists/repository/wishlist_repository.dart';
 import 'dart:async';
 
 import 'package:e_commerce_app/app/routes/app_routes.dart';
@@ -11,10 +12,13 @@ import 'package:get/get.dart';
 
 /// Manages Home feed state fetched from `/products`, category chip filtering, and wishlist/bag sync.
 class HomeController extends GetxController {
-  HomeController(this._productRepository);
+  HomeController(this._productRepository, this._wishlistRepository);
 
   final ProductRepository _productRepository;
+  final WishlistRepository _wishlistRepository;
   final AppStoreService _store = AppStoreService.to;
+
+  String formatPrice(double amount) => _store.formatPrice(amount);
 
   final Rx<ViewState> viewState = ViewState.loading.obs;
   final RxString selectedChip = 'ALL'.obs;
@@ -124,8 +128,17 @@ class HomeController extends GetxController {
 
   String get greetingName => _store.firstName;
 
-  void toggleWishlist(ProductModel product) {
-    final added = _store.toggleWishlist(product);
+  Future<void> toggleWishlist(ProductModel product) async {
+    final bool added;
+    try {
+      added = await _wishlistRepository.toggle(product);
+    } catch (_) {
+      FeedbackHelper.showError(
+        'Wishlist Unavailable',
+        'Could not save your change. Please try again.',
+      );
+      return;
+    }
     if (!added) {
       FeedbackHelper.showInfo(
         'Wishlist Updated',

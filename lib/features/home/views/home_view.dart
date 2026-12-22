@@ -9,7 +9,7 @@ import 'package:e_commerce_app/core/widgets/state_view.dart';
 import 'package:e_commerce_app/features/home/controller/home_controller.dart';
 import 'package:e_commerce_app/features/home/widgets/home_editorial_quote.dart';
 import 'package:e_commerce_app/features/home/widgets/home_hero_banner.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 /// Main Home editorial storefront view supporting 4 UI states & Light/Dark mode.
@@ -361,6 +361,7 @@ class _ProductGrid extends StatelessWidget {
         return Obx(
           () => ProductCard(
             product: product,
+            priceLabel: controller.formatPrice(product.price),
             isWishlisted: controller.isWishlisted(product.id),
             onTap: () => controller.openProductPreview(product),
             onAddTap: () => controller.addToBag(product),

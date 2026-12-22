@@ -1,6 +1,6 @@
 import 'package:e_commerce_app/core/constants/app_colors.dart';
 import 'package:e_commerce_app/core/constants/app_text_style.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Hero editorial campaign card matching the HTML Winter Edit banner.
 class HomeHeroBanner extends StatelessWidget {

@@ -6,7 +6,7 @@ import 'package:e_commerce_app/core/widgets/product_card.dart';
 import 'package:e_commerce_app/core/widgets/state_view.dart';
 import 'package:e_commerce_app/features/search/controller/search_controller.dart';
 import 'package:e_commerce_app/features/search/widgets/search_recent_list.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 /// Instant search & discovery screen.
@@ -187,6 +187,7 @@ class SearchView extends GetView<ProductSearchController> {
             return Obx(
               () => ProductCard(
                 product: product,
+                priceLabel: controller.formatPrice(product.price),
                 isWishlisted: controller.isWishlisted(product.id),
                 onTap: () => controller.openProductPreview(product),
                 onAddTap: () => controller.addToBag(product),

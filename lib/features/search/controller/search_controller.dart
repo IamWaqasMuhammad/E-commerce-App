@@ -1,3 +1,4 @@
+import 'package:e_commerce_app/features/wishlists/repository/wishlist_repository.dart';
 import 'dart:async';
 
 import 'package:e_commerce_app/app/routes/app_routes.dart';
@@ -7,15 +8,18 @@ import 'package:e_commerce_app/core/repositories/product_repository.dart';
 import 'package:e_commerce_app/core/services/api_service.dart';
 import 'package:e_commerce_app/core/services/app_store_service.dart';
 import 'package:e_commerce_app/core/utils/helpers/feedback_helper.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 /// Manages debounced product search & filtering via `GET /products?gender=...&type=...&search=...`.
 class ProductSearchController extends GetxController {
-  ProductSearchController(this._productRepository);
+  ProductSearchController(this._productRepository, this._wishlistRepository);
 
   final ProductRepository _productRepository;
+  final WishlistRepository _wishlistRepository;
   final AppStoreService _store = AppStoreService.to;
+
+  String formatPrice(double amount) => _store.formatPrice(amount);
 
   final TextEditingController searchTextController = TextEditingController();
   final FocusNode searchFocusNode = FocusNode();
@@ -40,7 +44,7 @@ class ProductSearchController extends GetxController {
   final RxString selectedGender = 'all'.obs;
   final RxString selectedType = 'all'.obs;
   final RxList<ProductModel> results = <ProductModel>[].obs;
-  final RxList<String> recentSearches = <String>[].obs;
+  RxList<String> get recentSearches => _store.recentSearches;
   final RxString errorMessage =
       'Could not retrieve search results. Please try again.'.obs;
 
@@ -177,8 +181,17 @@ class ProductSearchController extends GetxController {
 
   bool isWishlisted(int productId) => _store.isWishlisted(productId);
 
-  void toggleWishlist(ProductModel product) {
-    final added = _store.toggleWishlist(product);
+  Future<void> toggleWishlist(ProductModel product) async {
+    final bool added;
+    try {
+      added = await _wishlistRepository.toggle(product);
+    } catch (_) {
+      FeedbackHelper.showError(
+        'Wishlist Unavailable',
+        'Could not save your change. Please try again.',
+      );
+      return;
+    }
     if (added) {
       FeedbackHelper.showSuccess(
         'Saved to Wishlist',

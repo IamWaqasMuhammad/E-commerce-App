@@ -7,7 +7,7 @@ import 'package:e_commerce_app/features/product_details/controller/product_detai
 import 'package:e_commerce_app/features/product_details/widgets/product_details_bottom_bar.dart';
 import 'package:e_commerce_app/features/product_details/widgets/product_gallery_header.dart';
 import 'package:e_commerce_app/features/product_details/widgets/product_variant_selector.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 /// Product Details screen with image gallery, colorway/size selectors, care notes, and related pieces.
@@ -209,7 +209,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                                 Divider(height: 1, color: borderColor),
                                 const SizedBox(height: 12),
                                 Text(
-                                  'Free delivery over \$350 · 30-day returns · Cash on Delivery available.',
+                                  'Free delivery over ${controller.freeShippingThresholdLabel} · 30-day returns · Cash on Delivery available.',
                                   style: AppTextStyles.regular12.copyWith(
                                     height: 1.45,
                                     color: secondaryColor,
@@ -253,6 +253,9 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                                 return Obx(
                                   () => ProductCard(
                                     product: related,
+                                    priceLabel: controller.formatPrice(
+                                      related.price,
+                                    ),
                                     isWishlisted: controller
                                         .isProductWishlisted(related.id),
                                     onTap: () => controller

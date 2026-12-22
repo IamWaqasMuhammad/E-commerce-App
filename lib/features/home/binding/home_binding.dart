@@ -1,12 +1,15 @@
 import 'package:e_commerce_app/core/repositories/product_repository.dart';
 import 'package:e_commerce_app/core/services/api_service.dart';
 import 'package:e_commerce_app/features/home/controller/home_controller.dart';
+import 'package:e_commerce_app/features/wishlists/binding/wishlist_dependencies.dart';
+import 'package:e_commerce_app/features/wishlists/repository/wishlist_repository.dart';
 import 'package:get/get.dart';
 
 /// Lazily registers [ApiService], [ProductRepository], and [HomeController].
 class HomeBinding extends Bindings {
   @override
   void dependencies() {
+    registerWishlistRepository();
     if (!Get.isRegistered<ApiService>()) {
       Get.lazyPut<ApiService>(() => ApiService(), fenix: true);
     }
@@ -17,7 +20,10 @@ class HomeBinding extends Bindings {
       );
     }
     Get.lazyPut<HomeController>(
-      () => HomeController(Get.find<ProductRepository>()),
+      () => HomeController(
+        Get.find<ProductRepository>(),
+        Get.find<WishlistRepository>(),
+      ),
     );
   }
 }
