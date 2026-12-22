@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:e_commerce_app/app/routes/app_routes.dart';
 import 'package:e_commerce_app/core/constants/app_colors.dart';
 import 'package:e_commerce_app/core/constants/app_text_style.dart';
@@ -6,16 +8,24 @@ import 'package:e_commerce_app/core/models/order_model.dart';
 import 'package:e_commerce_app/core/models/user_model.dart';
 import 'package:e_commerce_app/core/services/app_store_service.dart';
 import 'package:e_commerce_app/core/utils/helpers/feedback_helper.dart';
+import 'package:e_commerce_app/features/profile/repository/profile_photo_picker.dart';
 import 'package:e_commerce_app/features/profile/repository/profile_repository.dart';
-import 'package:flutter/material.dart';
+import 'package:e_commerce_app/features/profile/widgets/profile_support_faq.dart';
+import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 /// Manages customer profile details, theme shortcut, order history, and account navigation.
 class ProfileController extends GetxController {
-  ProfileController(this._repository, this._store);
+  ProfileController(
+    this._repository,
+    this._store, {
+    ProfilePhotoPicker photoPicker = const ProfilePhotoPicker(),
+  }) : _photoPicker = photoPicker;
 
   final ProfileRepository _repository;
   final AppStoreService _store;
+  final ProfilePhotoPicker _photoPicker;
 
   final GlobalKey<FormState> editFormKey = GlobalKey<FormState>();
   final TextEditingController nameController = TextEditingController();
@@ -24,8 +34,18 @@ class ProfileController extends GetxController {
 
   final Rx<ViewState> viewState = ViewState.loading.obs;
   final RxBool isSavingProfile = false.obs;
+  final RxBool isUploadingPhoto = false.obs;
+  final Rxn<Uint8List> _photoBytes = Rxn<Uint8List>();
+  String? _photoOwner;
+  int _photoRevision = 0;
 
   Rx<UserModel> get user => _store.userProfile;
+  bool get canPickPhoto => _photoPicker.isSupported && user.value.id.isNotEmpty;
+  Uint8List? get profilePhoto {
+    final bytes = _photoBytes.value;
+    return _photoOwner == user.value.id ? bytes : null;
+  }
+
   RxList<OrderModel> get orders => _store.orders;
   int get wishlistCount => _store.wishlistItems.length;
   int get cartBadgeCount => _store.cartTotalQuantity;
@@ -43,6 +63,7 @@ class ProfileController extends GetxController {
       await _repository.fetchProfile();
       await _repository.fetchOrders();
       viewState.value = ViewState.data;
+      unawaited(_refreshPhoto());
     } catch (_) {
       viewState.value = ViewState.error;
     }
@@ -53,6 +74,7 @@ class ProfileController extends GetxController {
       await _repository.fetchProfile();
       await _repository.fetchOrders();
       viewState.value = ViewState.data;
+      await _refreshPhoto();
     } catch (_) {
       viewState.value = ViewState.error;
     }
@@ -60,6 +82,48 @@ class ProfileController extends GetxController {
 
   void retryLoad() {
     loadProfile();
+  }
+
+  Future<void> _refreshPhoto() async {
+    final account = user.value.id;
+    final revision = ++_photoRevision;
+    try {
+      final bytes = await _repository.fetchProfilePhoto(account);
+      if (!isClosed && user.value.id == account && revision == _photoRevision) {
+        _photoOwner = account;
+        _photoBytes.value = bytes;
+      }
+    } catch (_) {
+      // Keep the last image or initials when Storage is temporarily unavailable.
+    }
+  }
+
+  Future<void> changeProfilePhoto() async {
+    if (!canPickPhoto || isUploadingPhoto.value) return;
+    final account = user.value.id;
+    isUploadingPhoto.value = true;
+    try {
+      final bytes = await _photoPicker.pick();
+      if (bytes == null || isClosed || user.value.id != account) return;
+      await _repository.uploadProfilePhoto(account, bytes);
+      if (isClosed || user.value.id != account) return;
+      _photoRevision++;
+      _photoOwner = account;
+      _photoBytes.value = bytes;
+      FeedbackHelper.showSuccess(
+        'Profile Photo Updated',
+        'Your new profile photo has been saved.',
+      );
+    } catch (_) {
+      if (!isClosed && user.value.id == account) {
+        FeedbackHelper.showError(
+          'Could Not Update Profile Photo',
+          'Please check your connection or choose another photo, then try again.',
+        );
+      }
+    } finally {
+      if (!isClosed) isUploadingPhoto.value = false;
+    }
   }
 
   void toggleDarkMode(bool useDark) {
@@ -83,9 +147,19 @@ class ProfileController extends GetxController {
   }
 
   void openSupportInfo() {
-    FeedbackHelper.showInfo(
-      'Help & Support',
-      'Customer support is available Monday to Saturday, 09:00–19:00.',
+    FeedbackHelper.showCustomDialog(
+      eyebrow: 'CUSTOMER CARE',
+      title: 'help_support'.tr,
+      icon: Icons.support_agent_outlined,
+      content: const ProfileSupportFaq(),
+      actions: [
+        Expanded(
+          child: TextButton(
+            onPressed: () => Get.back<void>(),
+            child: const Text('Close'),
+          ),
+        ),
+      ],
     );
   }
 
@@ -129,7 +203,9 @@ class ProfileController extends GetxController {
       actions: [
         Expanded(
           child: OutlinedButton(
-            onPressed: () => Get.back<void>(),
+            onPressed: () {
+              if (!isSavingProfile.value) Get.back<void>();
+            },
             style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44)),
             child: const Text('CANCEL'),
           ),
@@ -155,19 +231,31 @@ class ProfileController extends GetxController {
   }
 
   Future<void> saveProfileChanges() async {
+    if (isSavingProfile.value) return;
     if (!(editFormKey.currentState?.validate() ?? false)) return;
     isSavingProfile.value = true;
-    await _repository.updateProfile(
-      name: nameController.text,
-      phone: phoneController.text,
-      location: locationController.text,
-    );
-    isSavingProfile.value = false;
-    Get.back<void>();
-    FeedbackHelper.showSuccess(
-      'Profile Updated',
-      'Your profile details have been saved.',
-    );
+    try {
+      await _repository.updateProfile(
+        name: nameController.text,
+        phone: phoneController.text,
+        location: locationController.text,
+      );
+      if (isClosed) return;
+      if (Get.isDialogOpen ?? false) Get.back<void>();
+      FeedbackHelper.showSuccess(
+        'Profile Updated',
+        'Your profile details have been saved.',
+      );
+    } catch (_) {
+      if (!isClosed) {
+        FeedbackHelper.showError(
+          'Profile Update Failed',
+          'Could not save your details. Please try again.',
+        );
+      }
+    } finally {
+      isSavingProfile.value = false;
+    }
   }
 
   void viewOrderDetails(OrderModel order) {
@@ -224,8 +312,15 @@ class ProfileController extends GetxController {
       confirmLabel: 'SIGN OUT',
       isDestructive: true,
       onConfirm: () async {
-        await _repository.signOut();
-        Get.offAllNamed<void>(AppRoutes.login);
+        try {
+          await _repository.signOut();
+          if (!isClosed) Get.offAllNamed<void>(AppRoutes.login);
+        } catch (_) {
+          FeedbackHelper.showError(
+            'Sign Out Failed',
+            'Please try signing out again.',
+          );
+        }
       },
     );
   }

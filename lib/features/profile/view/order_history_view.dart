@@ -6,7 +6,7 @@ import 'package:e_commerce_app/core/services/app_store_service.dart';
 import 'package:e_commerce_app/core/widgets/app_header.dart';
 import 'package:e_commerce_app/core/widgets/state_view.dart';
 import 'package:e_commerce_app/features/profile/controller/order_history_controller.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 /// Dedicated Order History screen with status filtering, order details, and 4-state UI.
@@ -149,10 +149,12 @@ class OrderHistoryView extends GetView<OrderHistoryController> {
           separatorBuilder: (_, _) => const SizedBox(height: 12),
           itemBuilder: (context, index) {
             final order = filtered[index];
-            return _OrderSummaryCard(
-              order: order,
-              formattedTotal: controller.formatPrice(order.total),
-              onTap: () => controller.viewOrderDetails(order),
+            return Obx(
+              () => _OrderSummaryCard(
+                order: order,
+                formattedTotal: controller.formatPrice(order.total),
+                onTap: () => controller.viewOrderDetails(order),
+              ),
             );
           },
         );

@@ -6,7 +6,7 @@ import 'package:e_commerce_app/core/widgets/state_view.dart';
 import 'package:e_commerce_app/features/settings/controller/settings_controller.dart';
 import 'package:e_commerce_app/features/settings/widgets/settings_section_card.dart';
 import 'package:e_commerce_app/features/settings/widgets/settings_theme_selector.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 /// App Settings screen covering Appearance, Notifications, Regional, Security, and Reset.
@@ -129,16 +129,16 @@ class SettingsView extends GetView<SettingsController> {
               children: [
                 Obx(
                   () => SwitchListTile.adaptive(
-                    value: controller.pushNotifications.value,
-                    onChanged: controller.togglePushNotifications,
+                    value: controller.inAppNotifications.value,
+                    onChanged: controller.toggleInAppNotifications,
                     title: Text(
-                      'push_notifications'.tr,
+                      'in_app_notifications'.tr,
                       style: AppTextStyles.medium14.copyWith(
                         color: colorScheme.onSurface,
                       ),
                     ),
                     subtitle: Text(
-                      'push_notifications_sub'.tr,
+                      'in_app_notifications_sub'.tr,
                       style: AppTextStyles.regular12,
                     ),
                     activeThumbColor: colorScheme.primary,
@@ -281,23 +281,6 @@ class SettingsView extends GetView<SettingsController> {
             SettingsSectionCard(
               eyebrow: 'privacy_security'.tr,
               children: [
-                Obx(
-                  () => SwitchListTile.adaptive(
-                    value: controller.biometricLock.value,
-                    onChanged: controller.toggleBiometricLock,
-                    title: Text(
-                      'biometric_lock'.tr,
-                      style: AppTextStyles.medium14.copyWith(
-                        color: colorScheme.onSurface,
-                      ),
-                    ),
-                    subtitle: Text(
-                      'biometric_lock_sub'.tr,
-                      style: AppTextStyles.regular12,
-                    ),
-                    activeThumbColor: colorScheme.primary,
-                  ),
-                ),
                 ListTile(
                   onTap: controller.openChangePassword,
                   leading: Icon(

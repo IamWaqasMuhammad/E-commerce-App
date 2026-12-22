@@ -1,9 +1,10 @@
 import 'package:e_commerce_app/app/routes/app_routes.dart';
 import 'package:e_commerce_app/core/constants/catalog_constants.dart';
+import 'package:e_commerce_app/core/constants/display_currency.dart';
 import 'package:e_commerce_app/core/services/app_store_service.dart';
 import 'package:e_commerce_app/core/utils/helpers/feedback_helper.dart';
 import 'package:e_commerce_app/features/settings/repository/settings_repository.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 /// Manages theme selection, notification toggles, regional preferences, and security settings.
@@ -12,12 +13,6 @@ class SettingsController extends GetxController {
 
   final SettingsRepository _repository;
   final AppStoreService _store;
-
-  static const List<String> currencies = <String>[
-    'USD (\$)',
-    'EUR (€)',
-    'GBP (£)',
-  ];
 
   static const List<String> languages = <String>[
     'English',
@@ -29,11 +24,10 @@ class SettingsController extends GetxController {
   final Rx<ViewState> viewState = ViewState.loading.obs;
 
   Rx<ThemeMode> get themeMode => _store.themeMode;
-  RxBool get pushNotifications => _store.pushNotifications;
+  RxBool get inAppNotifications => _store.inAppNotifications;
   RxBool get orderUpdates => _store.orderUpdates;
   RxBool get privateSalesAlerts => _store.privateSalesAlerts;
   RxBool get editorialNewsletter => _store.editorialNewsletter;
-  RxBool get biometricLock => _store.biometricLock;
   RxString get selectedCurrency => _store.selectedCurrency;
   RxString get selectedLanguage => _store.selectedLanguage;
 
@@ -61,8 +55,8 @@ class SettingsController extends GetxController {
     _repository.setThemeMode(mode);
   }
 
-  void togglePushNotifications(bool value) {
-    _store.pushNotifications.value = value;
+  void toggleInAppNotifications(bool value) {
+    _repository.setInAppNotifications(value);
   }
 
   void toggleOrderUpdates(bool value) {
@@ -77,16 +71,12 @@ class SettingsController extends GetxController {
     _store.editorialNewsletter.value = value;
   }
 
-  void toggleBiometricLock(bool value) {
-    _store.biometricLock.value = value;
-  }
-
   void openCurrencyPicker() {
     FeedbackHelper.showOptionPickerDialog(
       eyebrow: 'regional_currency'.tr,
       title: 'display_currency'.tr,
       icon: Icons.payments_outlined,
-      options: currencies,
+      options: DisplayCurrency.options,
       currentValue: selectedCurrency.value,
       onSelected: _store.setCurrency,
     );
@@ -108,9 +98,10 @@ class SettingsController extends GetxController {
   }
 
   void clearCache() {
+    _repository.clearCache();
     FeedbackHelper.showInfo(
       'Cache Cleared',
-      'Temporary image and search cache has been cleared.',
+      'Cached images and recent searches have been cleared.',
     );
   }
 

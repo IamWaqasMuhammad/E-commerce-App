@@ -1,7 +1,10 @@
+import 'dart:typed_data';
+
 import 'package:e_commerce_app/core/constants/app_colors.dart';
 import 'package:e_commerce_app/core/constants/app_text_style.dart';
 import 'package:e_commerce_app/core/models/user_model.dart';
-import 'package:flutter/material.dart';
+import 'package:e_commerce_app/features/profile/widgets/profile_avatar.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Customer identity card with avatar monogram, tier badge, edit trigger, and quick counters.
 class ProfileHeaderCard extends StatelessWidget {
@@ -15,6 +18,9 @@ class ProfileHeaderCard extends StatelessWidget {
     required this.onWishlistTap,
     required this.onCartTap,
     this.onOrdersTap,
+    this.photoBytes,
+    this.isUploadingPhoto = false,
+    this.onPhotoTap,
   });
 
   final UserModel user;
@@ -25,6 +31,9 @@ class ProfileHeaderCard extends StatelessWidget {
   final VoidCallback onWishlistTap;
   final VoidCallback onCartTap;
   final VoidCallback? onOrdersTap;
+  final Uint8List? photoBytes;
+  final bool isUploadingPhoto;
+  final VoidCallback? onPhotoTap;
 
   @override
   Widget build(BuildContext context) {
@@ -56,20 +65,12 @@ class ProfileHeaderCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Container(
-                width: 64,
-                height: 64,
-                decoration: BoxDecoration(
-                  color: colorScheme.primary,
-                  shape: BoxShape.circle,
-                ),
-                alignment: Alignment.center,
-                child: Text(
-                  user.initials,
-                  style: AppTextStyles.bold20.copyWith(
-                    color: colorScheme.onPrimary,
-                  ),
-                ),
+              ProfileAvatar(
+                initials: user.initials,
+                avatarUrl: user.avatarUrl,
+                photoBytes: photoBytes,
+                isUploading: isUploadingPhoto,
+                onTap: onPhotoTap,
               ),
               const SizedBox(width: 14),
               Expanded(

@@ -17,12 +17,14 @@ class ProfileBinding extends Bindings {
         fenix: true,
       );
     }
-    Get.lazyPut<ProfileRepository>(
-      () => ProfileRepository(
-        Get.find<AppStoreService>(),
-        Get.find<AuthRepository>(),
-      ),
-    );
+    if (!Get.isRegistered<ProfileRepository>()) {
+      Get.lazyPut<ProfileRepository>(
+        () => ProfileRepository(
+          Get.find<AppStoreService>(),
+          Get.find<AuthRepository>(),
+        ),
+      );
+    }
     Get.lazyPut<ProfileController>(
       () => ProfileController(
         Get.find<ProfileRepository>(),

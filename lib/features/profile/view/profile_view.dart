@@ -9,7 +9,7 @@ import 'package:e_commerce_app/features/profile/controller/profile_controller.da
 import 'package:e_commerce_app/features/profile/widgets/profile_header_card.dart';
 import 'package:e_commerce_app/features/profile/widgets/profile_menu_section.dart';
 import 'package:e_commerce_app/features/profile/widgets/profile_order_history_section.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 /// Customer Profile screen displaying identity, theme switch, order history, and settings link.
@@ -110,6 +110,11 @@ class ProfileView extends GetView<ProfileController> {
           children: [
             ProfileHeaderCard(
               user: controller.user.value,
+              photoBytes: controller.profilePhoto,
+              isUploadingPhoto: controller.isUploadingPhoto.value,
+              onPhotoTap: controller.canPickPhoto
+                  ? controller.changeProfilePhoto
+                  : null,
               wishlistCount: controller.wishlistCount,
               cartCount: controller.cartBadgeCount,
               orderCount: controller.orders.length,
