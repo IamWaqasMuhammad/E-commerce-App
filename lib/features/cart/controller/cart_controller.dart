@@ -5,7 +5,7 @@ import 'package:e_commerce_app/core/models/product_model.dart';
 import 'package:e_commerce_app/core/services/app_store_service.dart';
 import 'package:e_commerce_app/core/utils/helpers/feedback_helper.dart';
 import 'package:e_commerce_app/features/cart/repository/cart_repository.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 /// Manages shopping bag items, quantity steppers, promo codes, and checkout navigation.
@@ -105,8 +105,16 @@ class CartController extends GetxController {
     );
   }
 
-  void saveForLater(CartItemModel item) {
-    _repository.saveForLater(item);
+  Future<void> saveForLater(CartItemModel item) async {
+    try {
+      await _repository.saveForLater(item);
+    } catch (_) {
+      FeedbackHelper.showError(
+        'Wishlist Unavailable',
+        'Your item is still in the bag. Please try again.',
+      );
+      return;
+    }
     _syncViewState();
     FeedbackHelper.showInfo(
       'Saved to Wishlist',

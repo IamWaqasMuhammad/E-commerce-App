@@ -9,7 +9,7 @@ import 'package:e_commerce_app/core/widgets/state_view.dart';
 import 'package:e_commerce_app/features/cart/controller/cart_controller.dart';
 import 'package:e_commerce_app/features/cart/widgets/cart_item_card.dart';
 import 'package:e_commerce_app/features/cart/widgets/cart_summary_card.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 /// Shopping Bag screen with quantity steppers, promo codes, shipping progress, and 4-state UI.
@@ -221,7 +221,7 @@ class _FreeShippingBanner extends StatelessWidget {
                   child: Text(
                     unlocked
                         ? 'Complimentary express shipping unlocked.'
-                        : 'Add \$${remaining.toStringAsFixed(0)} more for free express shipping.',
+                        : 'Add ${controller.formatPrice(remaining)} more for free express shipping.',
                     style: AppTextStyles.medium12.copyWith(
                       color: colorScheme.onSurface,
                     ),

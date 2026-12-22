@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:e_commerce_app/app/routes/app_routes.dart';
 import 'package:e_commerce_app/core/constants/catalog_constants.dart';
 import 'package:e_commerce_app/core/models/product_model.dart';
@@ -34,8 +32,6 @@ class WishlistController extends GetxController {
   final Rx<ViewState> viewState = ViewState.loading.obs;
   final RxString selectedFilter = 'ALL'.obs;
 
-  Timer? _loadTimer;
-
   RxList<ProductModel> get savedItems => _store.wishlistItems;
   int get cartBadgeCount => _store.cartTotalQuantity;
 
@@ -46,7 +42,6 @@ class WishlistController extends GetxController {
   }
 
   Future<void> loadWishlist() async {
-    _loadTimer?.cancel();
     viewState.value = ViewState.loading;
 
     try {
@@ -90,39 +85,35 @@ class WishlistController extends GetxController {
     }).toList();
   }
 
-  void removeItem(ProductModel product) {
-    _repository.removeItem(product.id);
-    _syncViewState();
+  Future<void> removeItem(ProductModel product) async {
+    if (!await _applyChange(() => _repository.removeItem(product.id))) return;
     FeedbackHelper.showInfo(
       'Removed from Wishlist',
       '${product.title} removed from saved items.',
     );
   }
 
-  void moveToBag(ProductModel product) {
-    _repository.moveToBag(product);
-    _syncViewState();
+  Future<void> moveToBag(ProductModel product) async {
+    if (!await _applyChange(() => _repository.moveToBag(product))) return;
     FeedbackHelper.showSuccess(
       'Moved to Bag',
       '${product.title} added to your shopping bag.',
     );
   }
 
-  void moveAllToBag() {
+  Future<void> moveAllToBag() async {
     final items = filteredItems;
     if (items.isEmpty) return;
-    _repository.moveAllToBag(items);
-    _syncViewState();
+    if (!await _applyChange(() => _repository.moveAllToBag(items))) return;
     FeedbackHelper.showSuccess(
       'Bag Updated',
       '${items.length} saved items moved to your bag.',
     );
   }
 
-  void clearWishlist() {
+  Future<void> clearWishlist() async {
     if (savedItems.isEmpty) return;
-    _repository.clearAll();
-    _syncViewState();
+    if (!await _applyChange(() => _repository.clearAll())) return;
     FeedbackHelper.showInfo(
       'Wishlist Cleared',
       'All saved items have been removed.',
@@ -141,13 +132,24 @@ class WishlistController extends GetxController {
     Get.toNamed<void>(AppRoutes.productDetails, arguments: product);
   }
 
-  void _syncViewState() {
-    viewState.value = savedItems.isEmpty ? ViewState.empty : ViewState.data;
+  Future<bool> _applyChange(Future<void> Function() change) async {
+    try {
+      await change();
+      if (isClosed) return false;
+      _syncViewState();
+      return true;
+    } catch (_) {
+      if (!isClosed) {
+        FeedbackHelper.showError(
+          'Wishlist Unavailable',
+          'Could not save your change. Please try again.',
+        );
+      }
+      return false;
+    }
   }
 
-  @override
-  void onClose() {
-    _loadTimer?.cancel();
-    super.onClose();
+  void _syncViewState() {
+    viewState.value = savedItems.isEmpty ? ViewState.empty : ViewState.data;
   }
 }

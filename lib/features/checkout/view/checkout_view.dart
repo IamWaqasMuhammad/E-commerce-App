@@ -9,7 +9,7 @@ import 'package:e_commerce_app/features/checkout/controller/checkout_controller.
 import 'package:e_commerce_app/features/checkout/widgets/checkout_order_summary.dart';
 import 'package:e_commerce_app/features/checkout/widgets/checkout_payment_card.dart';
 import 'package:e_commerce_app/features/checkout/widgets/checkout_shipping_form.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 /// Full Checkout screen supporting shipping validation, COD payment, and order confirmation.

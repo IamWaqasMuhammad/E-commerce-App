@@ -1,12 +1,14 @@
+import 'package:e_commerce_app/features/wishlists/repository/wishlist_repository.dart';
 import 'package:e_commerce_app/core/models/cart_item_model.dart';
 import 'package:e_commerce_app/core/models/order_model.dart';
 import 'package:e_commerce_app/core/services/app_store_service.dart';
 
 /// Encapsulates shopping bag operations, promo validation, and order placement.
 class CartRepository {
-  CartRepository(this._store);
+  CartRepository(this._store, this._wishlistRepository);
 
   final AppStoreService _store;
+  final WishlistRepository _wishlistRepository;
 
   static const double freeShippingThreshold = 350.0;
   static const double standardShippingFee = 25.0;
@@ -35,11 +37,10 @@ class CartRepository {
 
   void removeItem(CartItemModel item) => _store.removeCartItem(item);
 
-  void saveForLater(CartItemModel item) {
-    if (!_store.isWishlisted(item.product.id)) {
-      _store.toggleWishlist(item.product);
-    }
-    _store.removeCartItem(item);
+  Future<void> saveForLater(CartItemModel item) async {
+    final account = _store.userProfile.value.id;
+    await _wishlistRepository.save(item.product);
+    if (_store.userProfile.value.id == account) _store.removeCartItem(item);
   }
 
   OrderModel placeCodOrder({required double total, required int itemCount}) {

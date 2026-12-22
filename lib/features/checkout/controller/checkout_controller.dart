@@ -4,8 +4,9 @@ import 'package:e_commerce_app/core/models/cart_item_model.dart';
 import 'package:e_commerce_app/core/models/order_model.dart';
 import 'package:e_commerce_app/core/services/app_store_service.dart';
 import 'package:e_commerce_app/core/utils/helpers/feedback_helper.dart';
+import 'package:e_commerce_app/features/cart/repository/cart_repository.dart';
 import 'package:e_commerce_app/features/checkout/repository/checkout_repository.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 /// Manages shipping address validation, delivery/payment choices, and order placement.
@@ -55,6 +56,10 @@ class CheckoutController extends GetxController {
   double get total => (subtotal - discountAmount + shippingFee).clamp(0, 1e9);
 
   String formatPrice(double amount) => _store.formatPrice(amount);
+  String get freeShippingThresholdLabel =>
+      formatPrice(CartRepository.freeShippingThreshold);
+  String get expressSurchargeLabel =>
+      formatPrice(CheckoutRepository.expressCourierSurcharge);
 
   @override
   void onInit() {
@@ -128,20 +133,29 @@ class CheckoutController extends GetxController {
     final formattedAddress =
         '${addressController.text.trim()}, ${cityController.text.trim()} ${postalCodeController.text.trim()}';
 
-    final order = await _repository.submitOrder(
-      total: total,
-      itemCount: totalQuantity,
-      shippingAddress: formattedAddress,
-      paymentMethod: selectedPaymentMethod.value,
-    );
-
-    placedOrder.value = order;
-    isPlacingOrder.value = false;
-
-    FeedbackHelper.showSuccess(
-      'Order Placed · ${order.id}',
-      'Thank you! Your Cash on Delivery order is confirmed.',
-    );
+    try {
+      final order = await _repository.submitOrder(
+        total: total,
+        itemCount: totalQuantity,
+        shippingAddress: formattedAddress,
+        paymentMethod: selectedPaymentMethod.value,
+      );
+      if (isClosed) return;
+      placedOrder.value = order;
+      FeedbackHelper.showSuccess(
+        'Order Placed · ${order.id}',
+        'Thank you! Your Cash on Delivery order is confirmed.',
+      );
+    } catch (_) {
+      if (!isClosed) {
+        FeedbackHelper.showError(
+          'Order Could Not Be Placed',
+          'Please try again.',
+        );
+      }
+    } finally {
+      isPlacingOrder.value = false;
+    }
   }
 
   void viewOrders() {

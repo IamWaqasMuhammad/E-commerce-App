@@ -3,7 +3,7 @@ import 'package:e_commerce_app/core/constants/app_text_style.dart';
 import 'package:e_commerce_app/core/models/product_model.dart';
 import 'package:e_commerce_app/core/services/app_store_service.dart';
 import 'package:e_commerce_app/core/widgets/product_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 /// Editorial saved-piece card with overflow-safe layout, Move-to-Bag, and Remove actions.

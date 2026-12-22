@@ -8,7 +8,7 @@ import 'package:e_commerce_app/core/widgets/bottom_nav_bar.dart';
 import 'package:e_commerce_app/core/widgets/state_view.dart';
 import 'package:e_commerce_app/features/wishlists/controller/wishlist_controller.dart';
 import 'package:e_commerce_app/features/wishlists/widgets/wishlist_item_card.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 /// Saved Wishlist screen with filter chips, Move-to-Bag actions, and 4-state UI.

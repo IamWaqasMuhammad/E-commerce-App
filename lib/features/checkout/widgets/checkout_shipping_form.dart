@@ -1,7 +1,7 @@
 import 'package:e_commerce_app/core/constants/app_colors.dart';
 import 'package:e_commerce_app/core/constants/app_text_style.dart';
 import 'package:e_commerce_app/features/checkout/controller/checkout_controller.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Shipping recipient & delivery address form section for Checkout.
 class CheckoutShippingForm extends StatelessWidget {

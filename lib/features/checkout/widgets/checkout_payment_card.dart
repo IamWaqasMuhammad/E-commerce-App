@@ -1,7 +1,7 @@
 import 'package:e_commerce_app/core/constants/app_colors.dart';
 import 'package:e_commerce_app/core/constants/app_text_style.dart';
 import 'package:e_commerce_app/features/checkout/controller/checkout_controller.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 /// Delivery speed and Cash on Delivery (COD) payment method selector card.
@@ -56,7 +56,8 @@ class CheckoutPaymentCard extends StatelessWidget {
                 _SelectableOptionTile(
                   icon: Icons.local_shipping_outlined,
                   title: 'Standard Delivery',
-                  subtitle: '3–5 business days · Free over \$350',
+                  subtitle:
+                      '3–5 business days · Free over ${controller.freeShippingThresholdLabel}',
                   selected: method == 'standard',
                   borderColor: borderColor,
                   secondaryColor: secondaryColor,
@@ -65,7 +66,8 @@ class CheckoutPaymentCard extends StatelessWidget {
                 const SizedBox(height: 8),
                 _SelectableOptionTile(
                   icon: Icons.bolt_rounded,
-                  title: 'Express Priority Courier (+\$18)',
+                  title:
+                      'Express Priority Courier (+${controller.expressSurchargeLabel})',
                   subtitle: '1–2 business days · Priority dispatch',
                   selected: method == 'express',
                   borderColor: borderColor,

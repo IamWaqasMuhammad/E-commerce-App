@@ -29,7 +29,11 @@ class CheckoutRepository {
     required String shippingAddress,
     required String paymentMethod,
   }) async {
+    final account = _store.userProfile.value.id;
     await Future<void>.delayed(const Duration(milliseconds: 450));
+    if (_store.userProfile.value.id != account) {
+      throw StateError('The account changed during checkout.');
+    }
     final order = _store.recordOrder(
       total: total,
       itemCount: itemCount,
@@ -38,6 +42,7 @@ class CheckoutRepository {
     );
     _store.clearCart();
     _store.clearPromo();
+    await _store.pendingCartWrites;
     return order;
   }
 }
