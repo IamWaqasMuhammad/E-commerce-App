@@ -2,7 +2,7 @@ import 'package:e_commerce_app/app/routes/app_routes.dart';
 import 'package:e_commerce_app/core/services/storage_service.dart';
 import 'package:e_commerce_app/core/utils/helpers/feedback_helper.dart';
 import 'package:e_commerce_app/features/auth/repository/auth_repository.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 /// Manages sign-up validation, live password strength/match checks, and Supabase Email/Google registration.
@@ -160,6 +160,7 @@ class RegisterController extends GetxController {
     }
 
     await StorageService.to.setOnboardingCompleted(true);
+    if (isClosed) return;
 
     if (result.requiresEmailConfirmation) {
       FeedbackHelper.showInfo('Confirm Your Email', result.message);
@@ -168,16 +169,26 @@ class RegisterController extends GetxController {
     }
 
     FeedbackHelper.showSuccess('Account Created', result.message);
-    Get.offAllNamed<void>(AppRoutes.home);
+    if (Get.currentRoute != AppRoutes.home) {
+      Get.offAllNamed<void>(AppRoutes.home);
+    }
   }
 
   Future<void> signUpWithGoogle() async {
     if (isLoading.value || isSocialLoading.value) return;
 
+    if (!agreeToTerms.value) {
+      FeedbackHelper.showError(
+        'Terms Required',
+        'Please accept the Terms of Service & Privacy Policy to continue.',
+      );
+      return;
+    }
     isSocialLoading.value = true;
     final result = await _authRepository.signInWithGoogle();
     isSocialLoading.value = false;
 
+    if (isClosed) return;
     if (result.isCancelled) {
       FeedbackHelper.showInfo('Google Sign-Up', result.message);
       return;
@@ -187,9 +198,14 @@ class RegisterController extends GetxController {
       return;
     }
 
+    if (!_authRepository.hasActiveSession()) {
+      FeedbackHelper.showInfo('Google Sign-Up', result.message);
+      return;
+    }
     await StorageService.to.setOnboardingCompleted(true);
-    FeedbackHelper.showSuccess('Account Created', result.message);
-    if (_authRepository.hasActiveSession()) {
+    if (isClosed) return;
+    FeedbackHelper.showSuccess('Google Account', result.message);
+    if (Get.currentRoute != AppRoutes.home) {
       Get.offAllNamed<void>(AppRoutes.home);
     }
   }

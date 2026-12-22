@@ -4,7 +4,7 @@ import 'package:e_commerce_app/features/auth/views/forgot_password/controller/fo
 import 'package:e_commerce_app/features/auth/widgets/auth_labeled_field.dart';
 import 'package:e_commerce_app/features/auth/widgets/auth_note_card.dart';
 import 'package:e_commerce_app/features/auth/widgets/auth_top_bar.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 /// Account Recovery / Forgot Password screen supporting Light & Dark themes.

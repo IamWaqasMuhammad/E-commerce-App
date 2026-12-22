@@ -1,61 +1,74 @@
 import 'dart:async';
 
 import 'package:e_commerce_app/app/routes/app_routes.dart';
+import 'package:e_commerce_app/core/localization/app_translations.dart';
+import 'package:e_commerce_app/core/services/app_store_service.dart';
 import 'package:e_commerce_app/core/services/storage_service.dart';
-import 'package:e_commerce_app/features/auth/repository/auth_repository.dart';
+import 'package:e_commerce_app/core/utils/theme/app_theme_bridge.dart';
+import 'package:e_commerce_app/features/splash/repository/splash_repository.dart';
+import 'package:e_commerce_app/features/splash/service/splash_startup_service.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 
-/// Manages splash initialization and routes to Home, Login, or Onboarding based on session & onboarding state.
+/// Prepares the storefront and chooses its initial route.
 class SplashController extends GetxController {
-  SplashController(this._authRepository, this._storageService);
+  SplashController(this._startup, this._store, this._storage);
 
-  final AuthRepository _authRepository;
-  final StorageService _storageService;
+  final SplashStartup _startup;
+  final AppStoreService _store;
+  final StorageService _storage;
 
   final RxString statusText = 'INITIALIZING'.obs;
-  final RxBool isReady = false.obs;
-
-  Timer? _statusTimer;
-  Timer? _navigationTimer;
+  final RxnString errorMessage = RxnString();
+  bool _starting = false;
 
   @override
-  void onInit() {
-    super.onInit();
-    _startSplashSequence();
+  void onReady() {
+    super.onReady();
+    unawaited(start());
   }
 
-  void _startSplashSequence() {
-    _statusTimer = Timer(const Duration(milliseconds: 900), () {
-      statusText.value = 'LOADING STORE';
-    });
+  Future<void> start() async {
+    if (_starting || isClosed) return;
+    _starting = true;
+    errorMessage.value = null;
+    statusText.value = 'INITIALIZING';
 
-    _navigationTimer = Timer(const Duration(milliseconds: 2200), () async {
-      await _resolveInitialDestination();
-    });
-  }
+    try {
+      await _store.loadSavedPreferences(_storage);
+      if (isClosed) return;
+      AppThemeBridge.changeMode(_store.themeMode.value);
+      final locale = AppTranslations.localeForLanguage(
+        _store.selectedLanguage.value,
+      );
+      if (Get.locale != locale) await Get.updateLocale(locale);
+      if (isClosed) return;
 
-  Future<void> _resolveInitialDestination() async {
-    isReady.value = true;
+      final completedOnboarding = await _storage.hasCompletedOnboarding();
+      if (isClosed) return;
+      statusText.value = 'CONNECTING TO ZAYRA';
+      final isSignedIn = await _startup.prepare();
+      if (isClosed) return;
 
-    if (_authRepository.hasActiveSession()) {
-      _authRepository.syncActiveUserToStore();
-      Get.offAllNamed<void>(AppRoutes.home);
-      return;
+      if (isSignedIn) {
+        Get.offAllNamed<void>(AppRoutes.home);
+      } else {
+        Get.offAllNamed<void>(
+          completedOnboarding ? AppRoutes.login : AppRoutes.onboarding,
+        );
+      }
+    } on SplashConnectionException {
+      if (!isClosed) {
+        errorMessage.value =
+            'Could not connect to ZAYRA. Check your internet and try again.';
+      }
+    } catch (_) {
+      debugPrint('ZAYRA startup could not be completed.');
+      if (!isClosed) {
+        errorMessage.value = 'ZAYRA could not start. Please try again.';
+      }
+    } finally {
+      _starting = false;
     }
-
-    final completedOnboarding = await _storageService.hasCompletedOnboarding();
-    if (completedOnboarding) {
-      Get.offAllNamed<void>(AppRoutes.login);
-      return;
-    }
-
-    Get.offAllNamed<void>(AppRoutes.onboarding);
-  }
-
-  @override
-  void onClose() {
-    _statusTimer?.cancel();
-    _navigationTimer?.cancel();
-    super.onClose();
   }
 }

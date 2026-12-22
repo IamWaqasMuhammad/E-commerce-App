@@ -2,7 +2,7 @@ import 'package:e_commerce_app/app/routes/app_routes.dart';
 import 'package:e_commerce_app/core/services/storage_service.dart';
 import 'package:e_commerce_app/core/utils/helpers/feedback_helper.dart';
 import 'package:e_commerce_app/features/auth/repository/auth_repository.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 /// Manages login validation, remembered email loading, and Supabase Email/Google sign-in.
@@ -77,9 +77,10 @@ class LoginController extends GetxController {
     if (isLoading.value || isSocialLoading.value) return;
     if (!(formKey.currentState?.validate() ?? false)) return;
 
+    final email = emailController.text;
     isLoading.value = true;
     final result = await _authRepository.signInWithEmail(
-      email: emailController.text,
+      email: email,
       password: passwordController.text,
     );
     isLoading.value = false;
@@ -91,10 +92,11 @@ class LoginController extends GetxController {
 
     await _storageService.saveLoginPreference(
       rememberMe: rememberMe.value,
-      email: emailController.text,
+      email: email,
     );
     await _storageService.setOnboardingCompleted(true);
 
+    if (isClosed || Get.currentRoute == AppRoutes.home) return;
     FeedbackHelper.showSuccess('Welcome Back', result.message);
     Get.offAllNamed<void>(AppRoutes.home);
   }
@@ -106,6 +108,7 @@ class LoginController extends GetxController {
     final result = await _authRepository.signInWithGoogle();
     isSocialLoading.value = false;
 
+    if (isClosed) return;
     if (result.isCancelled) {
       FeedbackHelper.showInfo('Google Sign-In', result.message);
       return;
@@ -115,9 +118,14 @@ class LoginController extends GetxController {
       return;
     }
 
+    if (!_authRepository.hasActiveSession()) {
+      FeedbackHelper.showInfo('Google Sign-In', result.message);
+      return;
+    }
     await _storageService.setOnboardingCompleted(true);
+    if (isClosed) return;
     FeedbackHelper.showSuccess('Welcome Back', result.message);
-    if (_authRepository.hasActiveSession()) {
+    if (Get.currentRoute != AppRoutes.home) {
       Get.offAllNamed<void>(AppRoutes.home);
     }
   }

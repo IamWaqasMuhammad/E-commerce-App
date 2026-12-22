@@ -3,7 +3,7 @@ import 'package:e_commerce_app/core/constants/app_text_style.dart';
 import 'package:e_commerce_app/features/onboarding/controller/onboarding_controller.dart';
 import 'package:e_commerce_app/features/onboarding/widgets/onboarding_feature_tabs.dart';
 import 'package:e_commerce_app/features/onboarding/widgets/onboarding_hero_carousel.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 /// Welcome & Onboarding screen presenting Aurelia Studio capsule highlights.

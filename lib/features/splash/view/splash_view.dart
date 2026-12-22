@@ -1,7 +1,7 @@
 import 'package:e_commerce_app/core/constants/app_colors.dart';
 import 'package:e_commerce_app/core/constants/app_text_style.dart';
 import 'package:e_commerce_app/features/splash/controller/splash_controller.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 /// Splash screen for Zayra with Light & Dark theme support.
@@ -94,26 +94,40 @@ class SplashView extends GetView<SplashController> {
                     ),
                   ),
                   const SizedBox(height: 28),
-                  SizedBox(
-                    width: 34,
-                    height: 34,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2.2,
-                      color: colorScheme.primary,
-                      backgroundColor: borderColor,
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  Obx(
-                    () => Text(
-                      controller.statusText.value,
-                      textAlign: TextAlign.center,
-                      style: AppTextStyles.medium12.copyWith(
-                        letterSpacing: 2.2,
-                        color: secondaryTextColor,
-                      ),
-                    ),
-                  ),
+                  Obx(() {
+                    final error = controller.errorMessage.value;
+                    return Column(
+                      children: [
+                        if (error == null) ...[
+                          SizedBox(
+                            width: 34,
+                            height: 34,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2.2,
+                              color: colorScheme.primary,
+                              backgroundColor: borderColor,
+                            ),
+                          ),
+                          const SizedBox(height: 14),
+                        ],
+                        Semantics(
+                          liveRegion: true,
+                          child: Text(
+                            error ?? controller.statusText.value,
+                            textAlign: TextAlign.center,
+                            style: AppTextStyles.medium12.copyWith(
+                              color: secondaryTextColor,
+                            ),
+                          ),
+                        ),
+                        if (error != null)
+                          TextButton(
+                            onPressed: controller.start,
+                            child: const Text('Retry'),
+                          ),
+                      ],
+                    );
+                  }),
                   const Spacer(),
                   Text(
                     'COLLECTION 2026',

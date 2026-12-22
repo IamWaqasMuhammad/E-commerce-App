@@ -6,7 +6,7 @@ import 'package:e_commerce_app/features/auth/widgets/auth_note_card.dart';
 import 'package:e_commerce_app/features/auth/widgets/auth_social_button.dart';
 import 'package:e_commerce_app/features/auth/widgets/auth_top_bar.dart';
 import 'package:e_commerce_app/features/auth/widgets/password_strength_indicator.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 /// Membership Concierge Sign Up screen supporting Light & Dark themes.

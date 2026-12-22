@@ -50,6 +50,12 @@ class SupabaseAuthRepository implements AuthRepository {
 
   final AppStoreService _store;
 
+  String? get activeUserId =>
+      hasActiveSession() ? _clientOrNull?.auth.currentUser?.id : null;
+
+  Stream<AuthState> get authChanges =>
+      Supabase.instance.client.auth.onAuthStateChange;
+
   SupabaseClient? get _clientOrNull {
     try {
       return Supabase.instance.client;
@@ -64,6 +70,23 @@ class SupabaseAuthRepository implements AuthRepository {
     if (client == null) return false;
     final session = client.auth.currentSession;
     return session != null && !session.isExpired;
+  }
+
+  Future<void> refreshExpiredSession() async {
+    final auth = _clientOrNull?.auth;
+    if (auth == null || auth.currentSession?.isExpired != true) return;
+
+    if (auth.currentSession?.refreshToken == null) {
+      await auth.signOut();
+      return;
+    }
+
+    try {
+      await auth.refreshSession();
+    } on AuthException {
+      // Supabase clears a rejected session. Transient errors leave it intact.
+      if (auth.currentSession != null) rethrow;
+    }
   }
 
   @override
@@ -143,17 +166,11 @@ class SupabaseAuthRepository implements AuthRepository {
       );
 
       final user = response.user;
-      if (user != null) {
+      if (user != null && response.session != null) {
         _applyUserToStore(
           user,
           fallbackName: cleanedName,
           fallbackProvider: 'email',
-        );
-        await _tryUpsertProfile(
-          client: client,
-          user: user,
-          name: cleanedName,
-          provider: 'email',
         );
       }
 
@@ -190,13 +207,8 @@ class SupabaseAuthRepository implements AuthRepository {
 
     try {
       // Native Google ID-token sign-in when Web Client ID is configured.
-      if (!kIsWeb && AuthConfig.googleWebClientId.isNotEmpty) {
+      if (_useNativeGoogle) {
         final googleSignIn = GoogleSignIn(
-          clientId:
-              defaultTargetPlatform == TargetPlatform.iOS &&
-                  AuthConfig.googleIosClientId.isNotEmpty
-              ? AuthConfig.googleIosClientId
-              : null,
           serverClientId: AuthConfig.googleWebClientId,
         );
 
@@ -232,18 +244,13 @@ class SupabaseAuthRepository implements AuthRepository {
             fallbackName: displayName,
             fallbackProvider: 'google',
           );
-          await _tryUpsertProfile(
-            client: client,
-            user: user,
-            name: displayName,
-            avatarUrl: googleUser.photoUrl,
-            provider: 'google',
-          );
         }
 
-        return const AuthActionResult(
-          success: true,
-          message: 'Signed in with Google.',
+        return AuthActionResult(
+          success: response.session != null,
+          message: response.session != null
+              ? 'Signed in with Google.'
+              : 'Google sign-in did not create an active session. Please try again.',
         );
       }
 
@@ -260,7 +267,6 @@ class SupabaseAuthRepository implements AuthRepository {
         );
       }
 
-      syncActiveUserToStore();
       return const AuthActionResult(
         success: true,
         message: 'Continuing with Google authentication...',
@@ -317,19 +323,20 @@ class SupabaseAuthRepository implements AuthRepository {
   @override
   Future<void> signOut() async {
     try {
-      if (!kIsWeb && AuthConfig.googleWebClientId.isNotEmpty) {
+      if (_useNativeGoogle) {
         await GoogleSignIn().signOut();
       }
     } catch (_) {
       // Ignore native Google sign-out errors if user signed in via email.
     }
 
-    try {
-      await _clientOrNull?.auth.signOut();
-    } catch (_) {
-      // Allow graceful local cleanup even if offline.
-    }
+    await _clientOrNull?.auth.signOut();
   }
+
+  bool get _useNativeGoogle =>
+      !kIsWeb &&
+      defaultTargetPlatform == TargetPlatform.android &&
+      AuthConfig.googleWebClientId.isNotEmpty;
 
   void _applyUserToStore(
     User user, {
@@ -344,14 +351,11 @@ class SupabaseAuthRepository implements AuthRepository {
         fallbackProvider ??
         'email';
 
-    final existing = _store.userProfile.value;
+    if (_store.userProfile.value.id == user.id) return;
     _store.userProfile.value = UserModel(
       id: user.id,
       name: resolvedName,
-      email: user.email ?? existing.email,
-      phone: existing.phone,
-      location: existing.location,
-      memberTier: existing.memberTier,
+      email: user.email ?? '',
       authProvider: resolvedProvider,
     );
   }
@@ -369,26 +373,6 @@ class SupabaseAuthRepository implements AuthRepository {
       return email.split('@').first;
     }
     return 'Guest';
-  }
-
-  Future<void> _tryUpsertProfile({
-    required SupabaseClient client,
-    required User user,
-    required String name,
-    required String provider,
-    String? avatarUrl,
-  }) async {
-    try {
-      await client.from('profiles').upsert(<String, dynamic>{
-        'id': user.id,
-        'name': name,
-        'email': user.email,
-        'avatar_url': avatarUrl,
-        'auth_provider': provider,
-      });
-    } catch (_) {
-      // Profile table may not exist in all Supabase projects; ignore gracefully.
-    }
   }
 
   String _friendlyAuthMessage(String raw) {

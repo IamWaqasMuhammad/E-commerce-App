@@ -1,6 +1,6 @@
 import 'package:e_commerce_app/core/constants/app_colors.dart';
 import 'package:e_commerce_app/core/constants/app_text_style.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Labeled form input field adhering to Aurelia Studio styling and theme tokens.
 class AuthLabeledField extends StatelessWidget {
