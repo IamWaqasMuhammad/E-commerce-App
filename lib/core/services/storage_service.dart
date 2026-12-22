@@ -1,4 +1,7 @@
-import 'package:flutter/material.dart';
+import 'dart:convert';
+
+import 'package:e_commerce_app/core/models/cart_item_model.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -21,9 +24,56 @@ class StorageService extends GetxService {
   static const String _keyThemeMode = 'theme_mode';
   static const String _keyLanguage = 'selected_language';
   static const String _keyCurrency = 'selected_currency';
+  static const String _keyInAppNotifications = 'in_app_notifications';
 
   final Map<String, Object> _memoryFallback = <String, Object>{};
   SharedPreferences? _prefs;
+
+  Future<List<CartItemModel>> getCart(String userId) async {
+    final key = 'shopping_cart_$userId';
+    final prefs = await _getPrefs();
+    final raw = prefs?.getString(key) ?? _memoryFallback[key] as String?;
+    if (raw == null) return [];
+    try {
+      final rows = jsonDecode(raw);
+      if (rows is! List) return [];
+      final items = <CartItemModel>[];
+      for (final row in rows.whereType<Map<String, dynamic>>()) {
+        try {
+          final item = CartItemModel.fromJson(row);
+          if (item.product.id > 0 && item.quantity > 0) items.add(item);
+        } on TypeError {
+          // Keep readable items if one saved entry is malformed.
+        }
+      }
+      return items;
+    } on FormatException {
+      return [];
+    }
+  }
+
+  Future<void> saveCart(String userId, List<CartItemModel> items) async {
+    final key = 'shopping_cart_$userId';
+    final value = jsonEncode(items.map((item) => item.toJson()).toList());
+    _memoryFallback[key] = value;
+    final prefs = await _getPrefs();
+    if (prefs != null && !await prefs.setString(key, value)) {
+      throw StateError('Could not save the shopping cart.');
+    }
+  }
+
+  Future<bool> getInAppNotifications() async {
+    final prefs = await _getPrefs();
+    return prefs?.getBool(_keyInAppNotifications) ??
+        (_memoryFallback[_keyInAppNotifications] as bool?) ??
+        true;
+  }
+
+  Future<void> setInAppNotifications(bool enabled) async {
+    _memoryFallback[_keyInAppNotifications] = enabled;
+    final prefs = await _getPrefs();
+    await prefs?.setBool(_keyInAppNotifications, enabled);
+  }
 
   Future<SharedPreferences?> _getPrefs() async {
     if (useMemoryOnly) return null;

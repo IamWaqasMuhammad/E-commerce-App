@@ -1,5 +1,5 @@
 import 'package:e_commerce_app/core/constants/app_colors.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Animated Light/Dark-aware shimmer surface for skeleton loaders.
 class ShimmerLoader extends StatefulWidget {

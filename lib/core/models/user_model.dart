@@ -8,6 +8,7 @@ class UserModel {
     this.location = '',
     this.memberTier = '',
     this.authProvider = 'email',
+    this.avatarUrl = '',
   });
 
   final String id;
@@ -17,6 +18,7 @@ class UserModel {
   final String location;
   final String memberTier;
   final String authProvider;
+  final String avatarUrl;
 
   String get initials {
     final parts = name
@@ -37,6 +39,7 @@ class UserModel {
     String? location,
     String? memberTier,
     String? authProvider,
+    String? avatarUrl,
   }) {
     return UserModel(
       id: id ?? this.id,
@@ -46,6 +49,7 @@ class UserModel {
       location: location ?? this.location,
       memberTier: memberTier ?? this.memberTier,
       authProvider: authProvider ?? this.authProvider,
+      avatarUrl: avatarUrl ?? this.avatarUrl,
     );
   }
 
@@ -58,6 +62,7 @@ class UserModel {
       location: json['location'] as String? ?? '',
       memberTier: json['memberTier'] as String? ?? '',
       authProvider: json['auth_provider'] as String? ?? 'email',
+      avatarUrl: json['avatar_url'] as String? ?? '',
     );
   }
 
@@ -69,5 +74,6 @@ class UserModel {
     'location': location,
     'memberTier': memberTier,
     'auth_provider': authProvider,
+    'avatar_url': avatarUrl,
   };
 }

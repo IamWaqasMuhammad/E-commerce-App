@@ -2,13 +2,14 @@ import 'package:e_commerce_app/core/constants/app_colors.dart';
 import 'package:e_commerce_app/core/constants/app_text_style.dart';
 import 'package:e_commerce_app/core/models/product_model.dart';
 import 'package:e_commerce_app/core/widgets/product_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Reusable 2-column catalog product card supporting Light & Dark themes.
 class ProductCard extends StatelessWidget {
   const ProductCard({
     super.key,
     required this.product,
+    required this.priceLabel,
     required this.isWishlisted,
     required this.onTap,
     required this.onAddTap,
@@ -16,6 +17,7 @@ class ProductCard extends StatelessWidget {
   });
 
   final ProductModel product;
+  final String priceLabel;
   final bool isWishlisted;
   final VoidCallback onTap;
   final VoidCallback onAddTap;
@@ -134,10 +136,14 @@ class ProductCard extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    '\$${product.price.toStringAsFixed(0)}',
-                    style: AppTextStyles.semiBold16.copyWith(
-                      color: colorScheme.onSurface,
+                  Expanded(
+                    child: Text(
+                      priceLabel,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.semiBold16.copyWith(
+                        color: colorScheme.onSurface,
+                      ),
                     ),
                   ),
                   Material(

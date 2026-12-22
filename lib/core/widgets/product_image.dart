@@ -1,5 +1,5 @@
 import 'package:e_commerce_app/core/constants/app_colors.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Renders either remote `http(s)` product URLs or local `assets/...` images seamlessly.
 class ProductImage extends StatelessWidget {

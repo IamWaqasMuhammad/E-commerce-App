@@ -1,10 +1,12 @@
+import 'package:e_commerce_app/core/constants/display_currency.dart';
 import 'package:e_commerce_app/core/localization/app_translations.dart';
 import 'package:e_commerce_app/core/models/cart_item_model.dart';
 import 'package:e_commerce_app/core/models/order_model.dart';
 import 'package:e_commerce_app/core/models/product_model.dart';
 import 'package:e_commerce_app/core/models/user_model.dart';
 import 'package:e_commerce_app/core/services/storage_service.dart';
-import 'package:flutter/material.dart';
+import 'package:e_commerce_app/core/utils/theme/app_theme_bridge.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 /// Shared reactive storefront state synchronized across Home, Wishlist, Cart, Profile, and Settings.
@@ -20,29 +22,66 @@ class AppStoreService extends GetxService {
 
   final RxList<CartItemModel> cartItems = <CartItemModel>[].obs;
 
-  final Rx<UserModel> userProfile = const UserModel(
+  static const guestProfile = UserModel(
     id: '',
     name: 'Guest',
     email: '',
     phone: '',
     location: '',
     authProvider: 'email',
-  ).obs;
+  );
+  final Rx<UserModel> userProfile = guestProfile.obs;
 
   final RxList<OrderModel> orders = <OrderModel>[].obs;
 
   final Rx<ThemeMode> themeMode = ThemeMode.system.obs;
-  final RxBool pushNotifications = true.obs;
+  final RxBool inAppNotifications = true.obs;
   final RxBool orderUpdates = true.obs;
   final RxBool privateSalesAlerts = true.obs;
   final RxBool editorialNewsletter = false.obs;
-  final RxBool biometricLock = false.obs;
-  final RxString selectedCurrency = 'USD (\$)'.obs;
+  final RxList<String> recentSearches = <String>[].obs;
+  final RxString selectedCurrency = DisplayCurrency.usd.obs;
   final RxString selectedLanguage = 'English'.obs;
   final RxString appliedPromoCode = ''.obs;
   final RxDouble promoDiscountRate = 0.0.obs;
 
+  Worker? _cartWorker;
+  String? _cartOwner;
+  int _cartLoad = 0;
+  Future<void>? _cartWrites;
+
+  Future<void> activateCart(String? userId, StorageService storage) async {
+    if (userId != null && _cartOwner == userId) return;
+    final load = ++_cartLoad;
+    _cartWorker?.dispose();
+    _cartOwner = null;
+    cartItems.clear();
+    clearPromo();
+    if (userId == null) return;
+
+    await pendingCartWrites;
+    final items = await storage.getCart(userId);
+    if (load != _cartLoad) return;
+    cartItems.assignAll(items);
+    _cartOwner = userId;
+    _cartWorker = ever(cartItems, (_) {
+      final snapshot = cartItems.toList();
+      _cartWrites = pendingCartWrites
+          .then((_) => storage.saveCart(userId, snapshot))
+          .catchError((Object error) => debugPrint('Cart storage: $error'));
+    });
+  }
+
+  Future<void> get pendingCartWrites => _cartWrites ?? Future<void>.value();
+
+  @override
+  void onClose() {
+    _cartWorker?.dispose();
+    super.onClose();
+  }
+
   Future<void> loadSavedPreferences(StorageService storage) async {
+    inAppNotifications.value = await storage.getInAppNotifications();
     themeMode.value = await storage.getThemeMode();
     final savedLanguage = await storage.getSelectedLanguage();
     if (savedLanguage != null && savedLanguage.isNotEmpty) {
@@ -60,12 +99,8 @@ class AppStoreService extends GetxService {
     return trimmed.split(RegExp(r'\s+')).first;
   }
 
-  String get currencySymbol {
-    final currency = selectedCurrency.value;
-    if (currency.startsWith('EUR')) return '€';
-    if (currency.startsWith('GBP')) return '£';
-    return '\$';
-  }
+  String get currencySymbol =>
+      DisplayCurrency.prefixFor(selectedCurrency.value);
 
   String formatPrice(double amount) =>
       '$currencySymbol${amount.toStringAsFixed(0)}';
@@ -215,7 +250,7 @@ class AppStoreService extends GetxService {
   void setThemeMode(ThemeMode mode) {
     if (themeMode.value != mode) {
       themeMode.value = mode;
-      Get.changeThemeMode(mode);
+      AppThemeBridge.changeMode(mode);
     }
     StorageService.to.setThemeMode(mode);
   }
@@ -237,13 +272,17 @@ class AppStoreService extends GetxService {
 
   void resetSettingsToDefaults() {
     setThemeMode(ThemeMode.system);
-    pushNotifications.value = true;
+    setInAppNotifications(true);
     orderUpdates.value = true;
     privateSalesAlerts.value = true;
     editorialNewsletter.value = false;
-    biometricLock.value = false;
-    setCurrency('USD (\$)');
+    setCurrency(DisplayCurrency.usd);
     setLanguage('English');
+  }
+
+  void setInAppNotifications(bool enabled) {
+    inAppNotifications.value = enabled;
+    StorageService.to.setInAppNotifications(enabled);
   }
 
   int _findCartItemIndex(CartItemModel target) {
