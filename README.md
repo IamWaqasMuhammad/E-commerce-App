@@ -90,13 +90,13 @@ Each feature has its own bindings, controllers, views, and reusable widgets.
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/IamWaqasMuhammad/E-commerce-App
+git clone https://github.com/IamWaqasMuhammad/ZAYRA-Shopping-App-Semester-Project.git
 ```
 
 2. Navigate to the project directory:
 
 ```bash
-cd E-commerce-App
+cd ZAYRA-Shopping-App-Semester-Project
 ```
 
 3. Install dependencies:
@@ -105,7 +105,12 @@ cd E-commerce-App
 flutter pub get
 ```
 
-4. Configure Firebase for your Flutter application.
+4. Configure Supabase and the REST API for your Flutter application:
+
+   - Copy `.env.example` to `.env` (PowerShell: `Copy-Item .env.example .env`; macOS/Linux: `cp .env.example .env`).
+   - Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` to your Supabase project URL and public publishable key. Never use a service-role or secret key in the app.
+   - Keep `SUPABASE_REDIRECT_URL` consistent with your Supabase Auth redirect settings, and configure `API_BASE_URL` and `API_TIMEOUT_SECONDS` for the intended backend.
+   - Keep `.env` private; it is excluded from Git.
 
 5. Run the application:
 
@@ -123,7 +128,7 @@ flutter run
 
 ## 🎯 Project Objective
 
-The main objective of this project is to develop a user-friendly fashion shopping application that demonstrates practical Flutter development, state management, Firebase integration, REST API communication, and collaborative software development.
+The main objective of this project is to develop a user-friendly fashion shopping application that demonstrates practical Flutter development, state management, Supabase integration, REST API communication, and collaborative software development.
 
 ---
 
